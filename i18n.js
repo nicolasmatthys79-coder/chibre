@@ -1,6 +1,8 @@
 "use strict";
 const TRANSLATIONS={
   "fr": {
+    "help_standby_title": "Mode veille",
+    "help_standby_body": "Dans les paramètres, le mode veille affiche les scores sur fond noir après le délai choisi, même en fin de partie. Réglez l’assombrissement du texte et touchez l’écran pour revenir au jeu.",
     "show_slate_ann_totals": "Total annonces en fin de partie",
     "slate_mode_change_warning": "Le premier pli est déjà joué. Changer le mode de la partie pour {points} points ?",
     "mise_initial": "Mise de départ",
@@ -70,7 +72,7 @@ const TRANSLATIONS={
     "decrease": "Retirer {value} pour {team}",
     "info": "Saisies autorisées : <b>2 à 155, ou 257 pour un match</b>. Une saisie de 257 donne <b>0 à l’autre équipe</b> et compte automatiquement un match. Sinon : <b>157 − points saisis</b>. En mode 1500, le total crédité est doublé une seule fois.",
     "help_start_title": "Modes et options",
-    "help_start_body": "Dans Menu → Options, choisissez « Qui fait Atout ? », les numéros des plis sur l’ardoise et le mode de saisie des points doublés. « Taille de police » ajuste le texte de 70 % à 125 %.",
+    "help_start_body": "Dans Menu → Options, choisissez « Qui fait Atout ? », les numéros des plis sur l’ardoise et le mode de saisie des points doublés. « Taille de police » ajuste le texte de 60 % à 125 %.",
     "help_scores_title": "Saisir une donne",
     "help_scores_body": "Saisissez les points d’une équipe : ceux de l’adversaire sont complétés à 157. Match vaut 257 contre 0. Un appui long sur une case inscrit un match.",
     "help_order_title": "Remplir les donnes dans l’ordre",
@@ -168,6 +170,8 @@ const TRANSLATIONS={
     "winner_announcements": "Annonces : {points} {unit}"
   },
   "de": {
+    "help_standby_title": "Ruhemodus",
+    "help_standby_body": "In den Einstellungen zeigt der Ruhemodus nach der gewählten Wartezeit die Punkte auf schwarzem Hintergrund, auch nach Spielende. Die Texthelligkeit lässt sich anpassen. Zum Spiel zurückkehren: Bildschirm berühren.",
     "show_slate_ann_totals": "Weissumme am Spielende",
     "slate_mode_change_warning": "Die erste Runde ist bereits gespielt. Das Spielziel auf {points} Punkte ändern?",
     "mise_initial": "Anfangsansage",
@@ -237,7 +241,7 @@ const TRANSLATIONS={
     "decrease": "{value} für {team} abziehen",
     "info": "Erlaubte Eingaben: <b>2 bis 155 oder 257 für einen Match</b>. Bei 257 erhält das andere Team <b>0 Punkte</b> und ein Match wird automatisch gezählt. Sonst: <b>157 − eingegebene Punkte</b>. Im Modus 1500 wird die Gesamtsumme einmal verdoppelt.",
     "help_start_title": "Modes and options",
-    "help_start_body": "Unter Menü → Optionen wählen Sie die Trumpfanzeige, die Spielnummern auf der Tafel und den Eingabemodus für doppelte Punkte. Die Schriftgröße lässt sich von 70 % bis 125 % einstellen.",
+    "help_start_body": "Unter Menü → Optionen wählen Sie die Trumpfanzeige, die Spielnummern auf der Tafel und den Eingabemodus für doppelte Punkte. Die Schriftgröße lässt sich von 60 % bis 125 % einstellen.",
     "help_scores_title": "Runde eintragen",
     "help_scores_body": "Geben Sie die Punkte eines Teams ein; die Gegenpunkte werden auf 157 ergänzt. Match zählt 257 gegen 0. Langes Drücken auf ein Feld trägt einen Match ein.",
     "help_order_title": "Runden der Reihe nach ausfüllen",
@@ -335,6 +339,8 @@ const TRANSLATIONS={
     "winner_announcements": "Weis: {points} {unit}"
   },
   "it": {
+    "help_standby_title": "Modalità riposo",
+    "help_standby_body": "Nelle impostazioni, la modalità riposo mostra i punteggi su sfondo nero dopo il tempo scelto, anche a partita finita. Regolate la luminosità del testo e toccate lo schermo per tornare al gioco.",
     "show_slate_ann_totals": "Totale annunci a fine partita",
     "slate_mode_change_warning": "La prima mano è già stata giocata. Cambiare l’obiettivo a {points} punti?",
     "mise_initial": "Puntata iniziale",
@@ -404,7 +410,7 @@ const TRANSLATIONS={
     "decrease": "Togli {value} per {team}",
     "info": "Valori ammessi: <b>da 2 a 155, oppure 257 per un match</b>. Inserendo 257, l’altra squadra riceve <b>0 punti</b> e viene contato automaticamente un match. Altrimenti: <b>157 − punti inseriti</b>. In modalità 1500 il totale viene raddoppiato una sola volta.",
     "help_start_title": "Modalità e opzioni",
-    "help_start_body": "In Menu → Opzioni scegli chi fa atout, i numeri delle mani sulla lavagna e il modo di inserimento dei punti doppi. La dimensione del testo va dal 70 % al 125 %.",
+    "help_start_body": "In Menu → Opzioni scegli chi fa atout, i numeri delle mani sulla lavagna e il modo di inserimento dei punti doppi. La dimensione del testo va dal 60 % al 125 %.",
     "help_scores_title": "Inserire una mano",
     "help_scores_body": "Inserisci i punti di una squadra: quelli avversari sono completati a 157. Match vale 257 contro 0. Una pressione prolungata su una casella inserisce un match.",
     "help_order_title": "Compilare le mani in ordine",
@@ -502,6 +508,8 @@ const TRANSLATIONS={
     "winner_announcements": "Annunci: {points} {unit}"
   },
   "rm": {
+    "help_standby_title": "Modus da pausa",
+    "help_standby_body": "En ils parameters mussa il modus da pausa ils puncts sin fund nair suenter il temp tschernì, era a la fin dal gieu. Regleschai la glisch dal text e tutgai il monitur per turnar al gieu.",
     "show_slate_ann_totals": "Total annunzias a la fin dal gieu",
     "slate_mode_change_warning": "L’emprima runda è gia giugada. Midar la finamira sin {points} puncts?",
     "mise_initial": "Messa iniziala",
@@ -571,7 +579,7 @@ const TRANSLATIONS={
     "decrease": "Deductar {value} per {team}",
     "info": "Endataziuns permessas: <b>2 fin 155 u 257 per in match</b>. Cun 257 survegn l’autra equipa <b>0 puncts</b> ed in match vegn dumbrà automaticamain. Uschiglio: <b>157 − puncts endatads</b>. En il modus 1500 vegn il total dublegià ina suletta giada.",
     "help_start_title": "Modus ed opziuns",
-    "help_start_body": "En Menu → Opziuns tschernì l’indicaziun da l’atout, ils numers sin la tavla ed il modus dals puncts dubels. La grondezza da scrittira va da 70 % a 125 %.",
+    "help_start_body": "En Menu → Opziuns tschernì l’indicaziun da l’atout, ils numers sin la tavla ed il modus dals puncts dubels. La grondezza da scrittira va da 60 % a 125 %.",
     "help_scores_title": "Endatar ina runda",
     "help_scores_body": "Endatai ils puncts d’ina equipa; ils puncts da l’autra vegnan cumplettads sin 157. Match vala 257 cunter 0. Tegnai premì in champ per endatar in match.",
     "help_order_title": "Emplenir las rundas en successiun",
@@ -669,6 +677,8 @@ const TRANSLATIONS={
     "winner_announcements": "Annunzias: {points} {unit}"
   },
   "en": {
+    "help_standby_title": "Standby mode",
+    "help_standby_body": "In settings, standby mode shows scores on a black background after the chosen delay, even after the game ends. Adjust text dimming and tap the screen to return to the game.",
     "show_slate_ann_totals": "Announcement total at game end",
     "slate_mode_change_warning": "The first round has already been played. Change the game target to {points} points?",
     "mise_initial": "Opening bid",
@@ -738,7 +748,7 @@ const TRANSLATIONS={
     "decrease": "Remove {value} for {team}",
     "info": "Allowed scores: <b>2 to 155, or 257 for a match</b>. Entering 257 gives the other team <b>0 points</b> and automatically counts one match. Otherwise: <b>157 − entered score</b>. In 1500 mode, the total is doubled once.",
     "help_start_title": "Modes and options",
-    "help_start_body": "In Menu → Options, choose the trump guide, slate round numbers and doubled-points entry mode. Font size can be adjusted from 70 % to 125 %.",
+    "help_start_body": "In Menu → Options, choose the trump guide, slate round numbers and doubled-points entry mode. Font size can be adjusted from 60 % to 125 %.",
     "help_scores_title": "Enter a round",
     "help_scores_body": "Enter one team’s points; the opponent’s score is completed to 157. Match is 257 against 0. Hold a score field to enter a match.",
     "help_order_title": "Fill in rounds in order",

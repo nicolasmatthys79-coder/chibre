@@ -572,3 +572,131 @@ html[data-theme="dark"] .language-choices .double-entry-mode-choice[aria-pressed
  html body .app>.score-summary{margin-bottom:0!important}
  html body .app>.layout{margin-top:3px!important}
 }
+
+/* Centrage indépendant de la taille des caractères des annonces. */
+.round .round-ann-button{position:relative;padding:0!important;text-align:center}
+.round-ann-value{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;pointer-events:none}
+
+/* Les actions Pomme occupent les mêmes colonnes que la page Chibre. */
+.apple-sheet .apple-header-actions{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) minmax(0,1.1fr);gap:8px;align-items:stretch}
+.apple-sheet .apple-header-actions #clear{grid-column:2}.apple-sheet .apple-header-actions #historyButton{grid-column:3}
+.apple-sheet .apple-header-actions button{min-height:40px;border-radius:10px;padding:6px 3px;font-weight:700;line-height:1.2;white-space:nowrap}
+@media(max-width:600px){.apple-sheet main{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}.apple-sheet .apple-header-actions{gap:clamp(4px,1.5vw,8px)}.apple-sheet .apple-header-actions button{font-size:clamp(12px,3.5vw,15px);min-height:40px;height:auto}}
+
+/* Barre d’actions Pomme calée sur celle de Chibre, flèche conservée en haut. */
+.apple-sheet .apple-header-actions #appleSlateOpen{grid-column:1}.apple-sheet .apple-header-actions #clear{grid-column:2}.apple-sheet .apple-header-actions #historyButton{grid-column:3}.apple-sheet .apple-header-actions #appleSlateOpen{border:2px solid #87582f;background:var(--paper,#fffdf8)}
+.apple-slate-dialog{box-sizing:border-box;position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;border:7px solid #87582f;border-radius:0;padding:6px;background:#151a18;color:#f4f0e4;overflow:auto}
+.apple-slate-dialog::backdrop{background:#151a18}.apple-slate-toolbar{display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-bottom:8px}.apple-slate-toolbar .settings-back{margin-right:auto;color:#fff!important}.apple-slate-toolbar>button:not(.settings-back){min-height:32px;padding:4px 8px;border:1px solid #9b9d93;border-radius:7px;background:transparent;color:inherit;font:700 12px/1.2 Arial,sans-serif;white-space:nowrap}
+.apple-slate-dialog table{width:100%;table-layout:fixed;border-collapse:collapse}.apple-slate-dialog th,.apple-slate-dialog td{background:transparent!important;color:inherit;border-color:#f4f0e435;padding:3px}.apple-slate-dialog th:first-child{width:24px;font-size:12px}.apple-slate-dialog input.name{background:transparent;color:inherit;border-color:#f4f0e440;font-size:13px;min-width:0;height:38px}.apple-slate-dialog .mark{background:transparent;color:inherit;border-color:#f4f0e455;height:clamp(40px,7dvh,65px);border-radius:4px}.apple-slate-dialog .mark.blue{background:#c6e7fb;color:#17211b}.apple-slate-dialog .mark:not(.blue) .stroke{background:#f4f0e4}.apple-slate-dialog .locked .mark,.apple-slate-dialog .mark.eliminated{opacity:.4}.apple-slate-dialog .mark.crossed::after{background:#f4f0e4}
+
+/* Ardoise Pomme paysage : joueurs à gauche, plis tout à droite. */
+html body dialog#appleSlateDialog{width:100vw!important;height:100dvh!important;min-width:100vw!important;max-width:100vw!important;max-height:100dvh!important;padding:5px!important;overflow:hidden!important;border-width:6px!important;box-sizing:border-box!important}
+#appleSlateDialog[open]{display:flex;flex-direction:column}.apple-slate-dialog .apple-slate-toolbar{flex:0 0 34px;min-height:34px;margin-bottom:4px}.apple-slate-dialog .apple-slate-table{display:grid;grid-template-columns:clamp(100px,21vw,190px) minmax(0,1fr);gap:8px;flex:1;min-height:0;overflow:auto}.apple-slate-players{position:sticky;left:0;display:flex;flex-direction:column;gap:8px;background:#151a18;padding:4px 3px;z-index:1}.apple-slate-player{display:flex;align-items:center;gap:5px;min-width:0}.apple-slate-player>span{width:20px;flex:0 0 20px;text-align:center;font-size:12px;color:#c6e7fb}.apple-slate-dialog .apple-slate-players input.name{width:100%;height:36px;font-size:clamp(12px,1.8vw,18px);border:1px solid #ffffff55;border-radius:5px;padding:4px}
+.apple-slate-dialog .apple-slate-table table{height:100%;border-collapse:separate;border-spacing:3px 2px}.apple-slate-dialog .apple-slate-table table th{font-size:12px;font-weight:600}.apple-slate-dialog .apple-slate-table table th:first-child{width:auto;background:transparent}.apple-slate-dialog .apple-slate-table table th:last-child{width:23px;min-width:23px;text-align:center;color:#f4f0e4}.apple-slate-dialog .apple-slate-table td{padding:0}.apple-slate-dialog .apple-slate-table thead th{height:18px;padding:0;color:#c6e7fb}.apple-slate-dialog .apple-slate-table .mark{height:clamp(23px,calc((100dvh - 92px)/9),46px);min-height:23px;font-size:22px;padding:0;border-radius:4px}.apple-slate-dialog .apple-slate-table .mark .stroke{height:17px}.apple-slate-dialog .apple-slate-table .mark.crossed::after{width:25px;height:3px}
+
+/* La feuille tourne elle-même : lecture paysage même avec le téléphone verrouillé en portrait. */
+@media (orientation:portrait){
+ html body dialog#appleSlateDialog[open]{position:fixed!important;inset:auto!important;left:50%!important;top:50%!important;width:100dvh!important;min-width:100dvh!important;max-width:100dvh!important;height:100vw!important;min-height:100vw!important;max-height:100vw!important;margin:0!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center!important}
+ #appleSlateDialog .apple-slate-table{grid-template-columns:clamp(100px,21dvh,190px) minmax(0,1fr)}
+ #appleSlateDialog .apple-slate-table .mark{height:clamp(23px,calc((100vw - 92px)/9),46px)}
+}
+html body dialog#appleSlateDialog:not([open]){display:none!important}
+
+/* Un joueur par ligne et un pli par colonne ; les plis supplémentaires restent accessibles en défilant. */
+#appleSlateDialog .apple-slate-table{display:block!important;overflow:auto!important;position:relative}
+#appleSlateDialog table.apple-landscape-grid{width:max-content!important;min-width:100%;height:100%;table-layout:fixed;border-spacing:3px 4px}
+#appleSlateDialog table.apple-landscape-grid th:first-child{position:sticky;left:0;z-index:2;background:#151a18!important;width:125px;min-width:125px;max-width:125px}
+#appleSlateDialog table.apple-landscape-grid th:not(:first-child),#appleSlateDialog table.apple-landscape-grid td{width:62px;min-width:62px;max-width:62px;text-align:center}
+#appleSlateDialog table.apple-landscape-grid thead th{height:22px;font-size:14px}
+#appleSlateDialog table.apple-landscape-grid input.name{height:100%;min-height:32px;width:100%;font-size:16px;text-align:left;padding:4px 6px}
+#appleSlateDialog table.apple-landscape-grid .mark{height:100%!important;min-height:32px;font-size:26px}
+#appleSlateDialog table.apple-landscape-grid tbody tr{height:calc((100% - 22px)/var(--apple-player-count,5))}
+#appleSlateDialog table.apple-landscape-grid .mark .stroke{height:24px;width:4px}
+
+/* Le choix des marques suit l’orientation de l’ardoise Pomme. */
+@media (orientation:portrait){
+ html body.apple-slate-open dialog#markDialog[open]{position:fixed!important;inset:auto!important;left:50%!important;top:50%!important;width:min(420px,calc(100dvh - 32px))!important;min-width:0!important;max-width:calc(100dvh - 32px)!important;height:auto!important;max-height:calc(100vw - 24px)!important;margin:0!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:center!important;overflow:auto!important;box-sizing:border-box}
+}
+
+/* La mise suit l’équipe qui l’a prise, et reste centrée avant le choix. */
+html body.mise-page .score-summary>.game-mode-row{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-left:8px!important;padding-right:8px!important}
+html body.mise-page .game-mode-row .mise-entry{grid-column:1 / -1;justify-self:center;margin:0!important;min-width:0;gap:7px}
+html body.mise-page .game-mode-row .mise-entry>span{position:static;white-space:nowrap}
+html body.mise-page[data-mise-team="a"] .game-mode-row .mise-entry{grid-column:1}
+html body.mise-page[data-mise-team="b"] .game-mode-row .mise-entry{grid-column:2}
+@media(max-width:600px){html body.mise-page[data-mise-team="a"] .mise-entry,html body.mise-page[data-mise-team="b"] .mise-entry{flex-direction:column;gap:2px}html body.mise-page .mise-entry>span{font-size:14px}}
+
+/* Libellé Pts sur le bord extérieur de la valeur de mise. */
+html body.mise-page .game-mode-row .mise-entry{flex-direction:row!important;gap:6px!important}
+html body.mise-page[data-mise-team="b"] .game-mode-row .mise-entry{flex-direction:row-reverse!important}
+
+/* La valeur reste exactement au centre de la page ; seul Pts change de côté. */
+html body.mise-page .score-summary>.game-mode-row .mise-entry{grid-column:1 / -1!important;position:relative;gap:0!important;flex-direction:row!important}
+html body.mise-page .score-summary>.game-mode-row .mise-entry>span{position:absolute!important;left:auto;right:calc(100% + 8px);top:50%;transform:translateY(-50%);margin:0}
+html body.mise-page[data-mise-team="b"] .score-summary>.game-mode-row .mise-entry>span{right:auto;left:calc(100% + 8px)}
+
+/* Centrée avant le choix, puis centrée dans la moitié de l’équipe qui prend Atout. */
+html body.mise-page[data-mise-team="a"] .score-summary>.game-mode-row .mise-entry{grid-column:1!important}
+html body.mise-page[data-mise-team="b"] .score-summary>.game-mode-row .mise-entry{grid-column:2!important}
+
+/* Mesure des cases : le bord intérieur de la mise coïncide avec celui des points. */
+html body.mise-page .score-summary>.game-mode-row .mise-entry{grid-column:1 / -1!important;transform:translateX(var(--mise-offset,0px))!important}
+
+/* Dégagement du sélecteur de joueurs sous les informations du téléphone. */
+html body.apple-sheet .apple-page-header #playersToggle{top:8px!important}
+
+/* Choix Pomme : libellé compact et symbole dégagé. */
+.apple-sheet #markDialog [data-mark="apple"]{padding:6px 8px;gap:8px;min-height:90px}
+.apple-sheet #markDialog #appleLabel{font-size:.9em;line-height:1.1;flex:0 0 auto;margin:0;padding:0}
+.apple-sheet #markDialog [data-mark="apple"] .choice-symbol{height:40px;min-height:40px;flex:0 0 40px;overflow:visible;line-height:1.2}
+
+/* Le symbole Pomme conserve son espace, indépendamment du réglage de police. */
+html body.apple-sheet #markDialog [data-mark="apple"]{height:auto!important;overflow:visible!important;flex-shrink:0;box-sizing:border-box}
+html body.apple-sheet #markDialog [data-mark="apple"] .choice-symbol{font:30.4px/1.35 "Apple Color Emoji","Noto Color Emoji","Segoe UI Emoji",sans-serif!important;display:flex;align-items:center;justify-content:center;width:46px!important;min-width:46px!important;height:46px!important;min-height:46px!important;flex:0 0 46px!important;overflow:visible!important;padding:2px;box-sizing:border-box}
+html body.apple-sheet #markDialog #appleLabel{flex-shrink:0!important;position:static;line-height:1.2;white-space:nowrap}
+
+/* Le sélecteur ne remonte plus de la moitié de sa hauteur dans la barre système. */
+html body.apple-sheet header.apple-page-header{min-height:calc(48px * var(--game-font-scale,1) + 16px)!important;overflow:visible!important}
+html body.apple-sheet .apple-page-header #playersToggle{top:12px!important;transform:none!important;bottom:auto!important;margin-top:0!important}
+
+/* Les titres gardent une marge sous la zone système, y compris avec encoche. */
+@media(max-width:1050px){
+ html body .app,html body.mise-page .app,html body.apple-sheet main{padding-top:calc(env(safe-area-inset-top,0px) + 4px)!important}
+ html.native-android body .app,html.native-android body.mise-page .app,html.native-android body.apple-sheet main{padding-top:4px!important}
+ html body .app h1,html body.apple-sheet .apple-page-symbol{overflow:visible}
+ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4px)}
+}
+
+/* En-tête Pomme compact, en gardant le sélecteur sous la zone système. */
+html body.apple-sheet header.apple-page-header{min-height:calc(38px + 12px + 3px)!important;margin-bottom:3px!important;padding-bottom:0!important}
+html body.apple-sheet .apple-header-actions{margin-top:0!important}
+
+/* Ardoise Pomme : fond noir et cadre brun indépendants du thème. */
+html body dialog#appleSlateDialog,html[data-theme="dark"] body dialog#appleSlateDialog{background:#000!important;background-image:none!important;border:6px solid #87582f!important;color:#f4f0e4!important;box-shadow:none!important}
+html body dialog#appleSlateDialog::backdrop{background:#000!important}
+html body #appleSlateDialog .apple-slate-toolbar,html body #appleSlateDialog .apple-slate-table,html body #appleSlateDialog table,html body #appleSlateDialog thead,html body #appleSlateDialog tbody,html body #appleSlateDialog tr,html body #appleSlateDialog th,html body #appleSlateDialog td,html body #appleSlateDialog .name-box{background:#000!important;background-image:none!important}
+html body #appleSlateDialog input.name{background:#000!important;color:#f4f0e4!important}
+html body #appleSlateDialog .mark:not(.blue):not(.eliminated){background:#000!important;color:#f4f0e4!important}
+html body #appleSlateDialog .mark.blue:not(.eliminated){background:#c6e7fb!important;color:#17211b!important}
+html body #appleSlateDialog .mark.eliminated,html body #appleSlateDialog input.name.eliminated{background:#222!important;color:#888!important}
+
+/* Le cadre reste dans l’écran ; seul son contenu tourne en paysage. */
+html body dialog#appleSlateDialog[open]{position:fixed!important;inset:0!important;left:0!important;top:0!important;width:100vw!important;min-width:0!important;max-width:100vw!important;height:100dvh!important;min-height:0!important;max-height:100dvh!important;transform:none!important;margin:0!important;padding:0!important;overflow:hidden!important;isolation:isolate}
+#appleSlateDialog .apple-slate-content{position:absolute;inset:0;display:flex;flex-direction:column;min-width:0;min-height:0;padding:5px;box-sizing:border-box;background:#000}
+#appleSlateDialog .apple-slate-toolbar{min-width:0;flex:0 0 34px}
+#appleSlateDialog .apple-slate-table{min-width:0;min-height:0;flex:1}
+@media(orientation:portrait){
+ #appleSlateDialog .apple-slate-content{inset:auto;left:50%;top:50%;width:calc(100dvh - 12px);height:calc(100vw - 12px);transform:translate(-50%,-50%) rotate(90deg);transform-origin:center}
+}
+#appleSlateDialog table.apple-landscape-grid{width:100%!important;min-width:100%;height:100%;border-spacing:3px 3px}
+#appleSlateDialog table.apple-landscape-grid th:first-child{width:100px;min-width:100px;max-width:100px}
+#appleSlateDialog table.apple-landscape-grid th:not(:first-child),#appleSlateDialog table.apple-landscape-grid td{width:auto;min-width:44px;max-width:none}
+#appleSlateDialog table.apple-landscape-grid .mark{min-height:26px;font-size:24px}
+
+/* Le trait de la pomme barrée dépasse légèrement du symbole. */
+html body.apple-sheet .mark.crossed::after{width:1.35em!important;min-width:36px;height:3px}
+html body #appleSlateDialog .mark.crossed::after{width:1.35em!important;min-width:36px;height:3px}
+
+/* Trait barré contenu dans la case, quelle que soit la taille du texte. */
+html body.apple-sheet .mark.crossed,html body #appleSlateDialog .mark.crossed{overflow:hidden!important}
+html body.apple-sheet .mark.crossed::after,html body #appleSlateDialog .mark.crossed::after{width:1.35em!important;min-width:0!important;max-width:calc(100% - 10px)!important;box-sizing:border-box;transform:translate(-50%,-50%) rotate(-18deg)}
