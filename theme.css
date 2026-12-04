@@ -202,3 +202,9 @@ html body #settingsPage #settingsPrivacyTitle{font-family:inherit!important;font
 
 /* La mesure du texte de veille conserve une marge sur tous les côtés. */
 html body #standbyScreen .standby-team strong{box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap}
+
+/* Les scores restent centrés dans leur zone, même après leur ajustement de taille. */
+html body #standbyScreen:not(.apple-landscape-standby) .standby-team,
+html body #standbySettings .standby-preview:not(.apple-landscape-standby) .standby-team{align-items:center;text-align:center}
+html body #standbyScreen:not(.apple-landscape-standby) .standby-team strong,
+html body #standbySettings .standby-preview:not(.apple-landscape-standby) .standby-team strong{display:block;align-self:center;margin-inline:auto;text-align:center;width:max-content;max-width:100%}
