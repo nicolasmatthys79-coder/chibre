@@ -1,7 +1,7 @@
 (()=>{
- const KEY='chibre_standby',defaults={mode:'scores',delay:30,dim:0,names:true};
+ const KEY='chibre_standby',defaults={mode:'scores',delay:30,dim:0,names:true,symbolBrightness:30};
  let prefs={...defaults};try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved)prefs={...prefs,...saved};else if(localStorage.getItem('chibre_keep_awake')==='true')prefs.mode='always';}catch(e){}
- if(!['off','always','scores'].includes(prefs.mode))prefs.mode='scores';if(![15,30,60,120,300].includes(Number(prefs.delay)))prefs.delay=30;prefs.dim=Math.min(100,Math.max(0,Number(prefs.dim)||0));
+ if(!['off','always','scores'].includes(prefs.mode))prefs.mode='scores';if(![15,30,60,120,300].includes(Number(prefs.delay)))prefs.delay=30;prefs.dim=Math.min(100,Math.max(0,Number(prefs.dim)||0));prefs.symbolBrightness=Number.isFinite(Number(prefs.symbolBrightness))?Math.min(100,Math.max(0,Number(prefs.symbolBrightness))):30;
  let lastActivity=Date.now(),wake=null,wanted=false,requesting=false,swallowUntil=0,screen,page;
  const text={off:'Désactivé',always:'Écran toujours allumé',scores:'Scores uniquement'};
  function slate(){return document.getElementById('slateDialog');}
@@ -22,8 +22,8 @@
  }
  function fitStandbyScores(target){
   if(!target.isConnected||!target.getBoundingClientRect().width)return;
-  target.querySelectorAll('.standby-team strong').forEach(score=>{
-   if(score.hidden)return;
+  const scores=[...target.querySelectorAll('.standby-team strong')].filter(score=>!score.hidden);
+  scores.forEach(score=>{
    score.style.removeProperty('font-size');
    const section=score.closest('.standby-team'),inline=target.classList.contains('apple-landscape-standby'),name=section.querySelector('h2');
    const sectionStyle=getComputedStyle(section);
@@ -44,10 +44,14 @@
     score.style.setProperty('font-size',Math.max(.1,parseFloat(getComputedStyle(score).fontSize)*ratio*.97)+'px','important');
    }
   });
+  // Retenir la plus grande taille qui convient à tous les scores visibles.
+  const commonSize=Math.min(...scores.map(score=>parseFloat(getComputedStyle(score).fontSize)).filter(Number.isFinite));
+  if(Number.isFinite(commonSize))scores.forEach(score=>score.style.setProperty('font-size',commonSize+'px','important'));
  }
  function scheduleStandbyFit(target){requestAnimationFrame(()=>fitStandbyScores(target));}
  function draw(target,preview=false){
   target.style.setProperty('--standby-dim',String(prefs.dim/100));
+  target.style.setProperty('--standby-symbol-opacity',String(prefs.symbolBrightness/100));
   if(isApple()){
    const count=playerCount(),result=blueState(),counts=result.counts,eliminated=eliminationState();
    target.classList.add('apple-standby');target.classList.toggle('apple-landscape-standby',!preview&&document.body.classList.contains('apple-slate-open'));target.style.setProperty('--standby-players',String(count));
@@ -61,7 +65,7 @@
   }
 
   const suitIndex=roundFactor(currentDoubleRound())===2?currentDoubleRound():state.activeRoundSuitIndex;
-  const suit=roundFactor(suitIndex)===2?'♠':state.roundSuits?.[suitIndex];
+  const suit=roundFactor(suitIndex)===2?'♠':(state.roundSuits?.[suitIndex]||(preview?'♠':null));
   for(const side of ['left','right']){let mark=target.querySelector('.standby-suit-'+side);if(!mark){mark=document.createElement('span');mark.className='standby-suit standby-suit-'+side;mark.setAttribute('aria-hidden','true');target.appendChild(mark);}mark.textContent=['♠','♥','♦','♣'].includes(suit)?suit:'';mark.hidden=!mark.textContent;mark.classList.toggle('red-suit',suit==='♥'||suit==='♦');mark.dataset.team=side==='left'?'B':'A';}
   const miseMode=document.body.classList.contains('mise-page');target.classList.toggle('mise-standby',miseMode);
   for(const team of ['A','B']){const name=target.querySelector('[data-team-name="'+team+'"]'),total=target.querySelector('[data-team-score="'+team+'"]');name.hidden=!prefs.names;name.textContent=teamName(team);const hasMiseGoal=miseMode&&initialMiseTeam()===team.toLowerCase();total.replaceChildren(document.createTextNode(score(team)));if(hasMiseGoal){const goal=document.createElement('span');goal.className='standby-goal';goal.textContent=' / '+(state.miseDraftPending?'?':teamGoal(team));total.appendChild(goal);}total.setAttribute('aria-label',hasMiseGoal?'Points gagnés / Objectif':'Points');winnerTrophy(total.closest('.standby-team'),String(state.winnerTeam||'').toLowerCase()===team.toLowerCase());}
@@ -69,7 +73,7 @@
  }
  function hide(){if(screen?.open)screen.close();lastActivity=Date.now();}
  function persist(){localStorage.setItem(KEY,JSON.stringify(prefs));hide();render();tick();}
- function render(){if(!page)return;page.querySelectorAll('[data-standby-mode]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.standbyMode===prefs.mode)));page.querySelector('select').value=String(prefs.delay);page.querySelector('input[type=range]').value=String(prefs.dim);page.querySelector('input[type=checkbox]').checked=prefs.names;draw(page.querySelector('.standby-preview'),true);}
+ function render(){if(!page)return;page.querySelectorAll('[data-standby-mode]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.standbyMode===prefs.mode)));page.querySelector('select').value=String(prefs.delay);page.querySelector('input[type=range]').value=String(prefs.dim);page.querySelector('[data-symbol-brightness]').value=String(prefs.symbolBrightness);page.querySelector('[data-symbol-brightness-value]').textContent=prefs.symbolBrightness+' %';page.querySelector('input[type=checkbox]').checked=prefs.names;draw(page.querySelector('.standby-preview'),true);}
  function tick(){
   const active=document.visibilityState==='visible',history=document.getElementById('historyPage'),board=isApple()||(!!document.getElementById('totalA')&&!!document.getElementById('totalB')&&(!history||getComputedStyle(history).display==='none'));
   keepAwake(active&&(prefs.mode==='always'||(prefs.mode==='scores'&&board)));
@@ -81,10 +85,10 @@
  document.addEventListener('DOMContentLoaded',()=>{
   const totals='<section class="standby-team opposite"><h2 data-team-name="B"></h2><strong data-team-score="B"></strong></section><section class="standby-team"><h2 data-team-name="A"></h2><strong data-team-score="A"></strong></section>';
   page=document.createElement('dialog');page.id='standbySettings';page.className='settings-page standby-settings';page.setAttribute('aria-label','Mode veille');
-  page.innerHTML='<div class="settings-heading"><button type="button" class="settings-back" aria-label="Retour">←</button><h1>Mode veille</h1></div><section class="settings-section standby-modes" role="radiogroup" aria-label="Mode veille"><button type="button" class="settings-row" role="radio" data-standby-mode="off"><strong>Désactivé<small>Veille normale du téléphone</small></strong><span class="standby-radio"></span></button><button type="button" class="settings-row" role="radio" data-standby-mode="always"><strong>Écran toujours allumé<small>Ardoise entièrement visible</small></strong><span class="standby-radio"></span></button><button type="button" class="settings-row" role="radio" data-standby-mode="scores"><strong>Scores uniquement<small>Assombrissement automatique des scores</small></strong><span class="standby-radio"></span></button></section><section class="settings-section standby-controls"><label>Délai avant activation<select aria-label="Délai avant activation"><option value="15">15 secondes</option><option value="30">30 secondes</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label><label>Assombrissement du texte <output></output><input type="range" min="0" max="100" step="5" aria-label="Assombrissement"></label><label class="standby-names"><span>Conserver les noms des équipes</span><input type="checkbox"></label></section><h2 class="standby-preview-title">Aperçu de l’ardoise</h2><div class="standby-preview">'+totals+'<small>Touchez l’écran pour réactiver l’ardoise</small></div>';
+  page.innerHTML='<div class="settings-heading"><button type="button" class="settings-back" aria-label="Retour">←</button><h1>Mode veille</h1></div><section class="settings-section standby-modes" role="radiogroup" aria-label="Mode veille"><button type="button" class="settings-row" role="radio" data-standby-mode="off"><strong>Désactivé<small>Veille normale du téléphone</small></strong><span class="standby-radio"></span></button><button type="button" class="settings-row" role="radio" data-standby-mode="always"><strong>Écran toujours allumé<small>Ardoise entièrement visible</small></strong><span class="standby-radio"></span></button><button type="button" class="settings-row" role="radio" data-standby-mode="scores"><strong>Scores uniquement<small>Assombrissement automatique des scores</small></strong><span class="standby-radio"></span></button></section><section class="settings-section standby-controls"><label>Délai avant activation<select aria-label="Délai avant activation"><option value="15">15 secondes</option><option value="30">30 secondes</option><option value="60">1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></label><label>Assombrissement du texte <output></output><input type="range" min="0" max="100" step="5" aria-label="Assombrissement"></label><label>Luminosité des symboles <output data-symbol-brightness-value></output><input type="range" data-symbol-brightness min="0" max="100" step="5" aria-label="Luminosité des symboles"><small>Plus sombre à gauche · Plus clair à droite</small></label><label class="standby-names"><span>Conserver les noms des équipes</span><input type="checkbox"></label></section><h2 class="standby-preview-title">Aperçu de l’ardoise</h2><div class="standby-preview">'+totals+'<small>Touchez l’écran pour réactiver l’ardoise</small></div>';
   document.body.appendChild(page);page.querySelector('.settings-back').onclick=()=>page.close();
   page.querySelectorAll('[data-standby-mode]').forEach(b=>b.onclick=()=>{prefs.mode=b.dataset.standbyMode;persist();});
-  page.querySelector('select').onchange=e=>{prefs.delay=Number(e.target.value);persist();};page.querySelector('input[type=range]').oninput=e=>{prefs.dim=Number(e.target.value);persist();};page.querySelector('input[type=checkbox]').onchange=e=>{prefs.names=e.target.checked;persist();};
+  page.querySelector('select').onchange=e=>{prefs.delay=Number(e.target.value);persist();};page.querySelector('input[type=range]').oninput=e=>{prefs.dim=Number(e.target.value);persist();};page.querySelector('[data-symbol-brightness]').oninput=e=>{prefs.symbolBrightness=Number(e.target.value);persist();};page.querySelector('input[type=checkbox]').onchange=e=>{prefs.names=e.target.checked;persist();};
   screen=document.createElement('dialog');screen.id='standbyScreen';screen.className='standby-screen';screen.setAttribute('aria-label','Scores en veille');screen.innerHTML=totals+'<small>Touchez l’écran pour réactiver l’ardoise</small>';document.body.appendChild(screen);
   screen.addEventListener('pointerdown',e=>{e.preventDefault();e.stopImmediatePropagation();swallowUntil=Date.now()+600;hide();},true);screen.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();},true);screen.addEventListener('cancel',()=>{lastActivity=Date.now();});screen.addEventListener('close',()=>{window.AndroidSettings?.standbyScreen?.(false);lastActivity=Date.now();window.returnToLatestRound?.();});
   window.openStandbySettings=()=>{render();page.showModal();scheduleStandbyFit(page.querySelector('.standby-preview'));};

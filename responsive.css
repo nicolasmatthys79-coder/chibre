@@ -760,3 +760,16 @@ html body .app .head #totalA,html body .app .head #totalB{font-size:calc(var(--t
 html body .app .head{--team-total-size:50px}
 @media(min-width:601px) and (max-width:1100px){html body .app .head{--team-total-size:42px}}
 @media(max-width:600px){html body .app .head{--team-total-size:clamp(35px,9.5vw,44px)}}
+
+/* Réserver aux couleurs centrales une zone sans points ni prénoms. */
+html body #standbyScreen:not(.apple-standby):has(.standby-suit:not([hidden])){--standby-suit-clearance:calc(min(23vw,18.4dvh,172.5px) + 20px)}
+html body #standbyScreen:not(.apple-standby):has(.standby-suit:not([hidden]))>.standby-team{height:calc((100% - 24px)/2 - var(--standby-suit-clearance));min-height:0}
+html body #standbyScreen:not(.apple-standby):has(.standby-suit:not([hidden]))>.standby-team:first-child{margin-bottom:calc(2 * var(--standby-suit-clearance))}
+
+/* Luminosité des symboles indépendante de celle des scores. */
+html body #standbyScreen .standby-suit,html body #standbySettings .standby-preview .standby-suit{opacity:var(--standby-symbol-opacity,.3)}
+html body #standbySettings .standby-preview .standby-suit{font-size:48px;width:30%;padding:0;line-height:1.15;color:#e5e9e6}
+html body #standbySettings .standby-preview .standby-suit.red-suit{color:#ef4545}
+html body #standbySettings .standby-preview .standby-suit-left{left:4%}
+html body #standbySettings .standby-preview .standby-suit-right{right:4%}
+html body #standbySettings .standby-preview .standby-suit[data-team="B"]{transform:translateY(-50%) rotate(180deg)}
