@@ -9,7 +9,7 @@ if(/Android/i.test(navigator.userAgent))document.documentElement.classList.add('
  function schedule(){if(!frame)frame=requestAnimationFrame(apply);}
  function apply(){
   frame=0;document.documentElement.style.setProperty("--game-font-scale",String(scale));
-  const nodes=[...document.body.querySelectorAll('*')].filter(el=>!el.closest('#standbySettings,#standbyScreen,#settingsPage,.settings-scores,#fontSizeDialog,#menuToggle,#languageFlag,.apple-page-symbol,#markDialog .choice-symbol')&&!['SCRIPT','STYLE','OPTION'].includes(el.tagName)&&(el.matches('input,textarea,select')||[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())));
+  const nodes=[...document.body.querySelectorAll('*')].filter(el=>!el.closest('#standbySettings,#standbyScreen,#settingsPage,.settings-scores,#fontSizeDialog,#menuToggle,#languageFlag,.apple-page-symbol,#markDialog .choice-symbol,.score-winner-trophy,#totalA,#totalB')&&!['SCRIPT','STYLE','OPTION'].includes(el.tagName)&&(el.matches('input,textarea,select')||[...el.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())));
   if(lastScale===scale&&nodes.length===lastNodes.length&&nodes.every((el,i)=>el===lastNodes[i]))return;
   lastScale=scale;lastNodes=nodes;
   for(const el of nodes){if(!originals.has(el))originals.set(el,[el.style.getPropertyValue('font-size'),el.style.getPropertyPriority('font-size')]);const [value,priority]=originals.get(el);if(value)el.style.setProperty('font-size',value,priority);else el.style.removeProperty('font-size');}
