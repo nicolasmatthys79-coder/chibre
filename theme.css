@@ -199,3 +199,6 @@ html body #settingsPage #settingsPrivacyTitle{font-family:inherit!important;font
 #settingsPage>.settings-section>h2{font-size:18px;line-height:1.25;padding:8px 14px}
 #settingsPage>.settings-section,#settingsPage>.settings-help{margin:6px 0 0!important}
 #settingsPage>.settings-language{margin:2px 0 0!important}
+
+/* La mesure du texte de veille conserve une marge sur tous les côtés. */
+html body #standbyScreen .standby-team strong{box-sizing:border-box;min-width:0;max-width:100%;white-space:nowrap}

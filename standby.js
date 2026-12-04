@@ -25,14 +25,24 @@
   target.querySelectorAll('.standby-team strong').forEach(score=>{
    if(score.hidden)return;
    score.style.removeProperty('font-size');
-   const section=score.closest('.standby-team'),inline=target.classList.contains('apple-landscape-standby'),name=section.querySelector('h2'),available=Math.max(1,section.clientWidth-24-(inline&&!name.hidden?name.getBoundingClientRect().width+18:0));
-   const natural=parseFloat(getComputedStyle(score).fontSize);
-   const width=score.getBoundingClientRect().width;
-   if(width>available)score.style.setProperty('font-size',(natural*available/width)+'px','important');
+   const section=score.closest('.standby-team'),inline=target.classList.contains('apple-landscape-standby'),name=section.querySelector('h2');
+   const sectionStyle=getComputedStyle(section);
+   const paddingX=(parseFloat(sectionStyle.paddingLeft)||0)+(parseFloat(sectionStyle.paddingRight)||0);
+   const paddingY=(parseFloat(sectionStyle.paddingTop)||0)+(parseFloat(sectionStyle.paddingBottom)||0);
+   const gap=inline?(parseFloat(sectionStyle.columnGap)||20):0;
+   const nameWidth=inline&&name&&!name.hidden?name.getBoundingClientRect().width+gap:0;
+   const availableWidth=Math.max(1,section.clientWidth-paddingX-nameWidth-12);
    const siblings=[...section.children].filter(el=>el!==score&&!el.hidden);
-   const used=siblings.reduce((sum,el)=>{const style=getComputedStyle(el);return sum+el.getBoundingClientRect().height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0);},0);
-   const height=Math.max(1,section.clientHeight-(inline?0:used)-6),actual=score.getBoundingClientRect().height;
-   if(actual>height)score.style.setProperty('font-size',(parseFloat(getComputedStyle(score).fontSize)*height/actual)+'px','important');
+   const used=inline?0:siblings.reduce((sum,el)=>{const style=getComputedStyle(el);return sum+el.getBoundingClientRect().height+(parseFloat(style.marginTop)||0)+(parseFloat(style.marginBottom)||0);},0);
+   const availableHeight=Math.max(1,section.clientHeight-paddingY-used-12);
+   // Mesurer aussi le texte débordant : une boîte contrainte peut masquer sa largeur réelle.
+   for(let pass=0;pass<12;pass++){
+    const rect=score.getBoundingClientRect();
+    const width=Math.max(score.scrollWidth,score.offsetWidth,inline?0:rect.width),height=Math.max(score.scrollHeight,score.offsetHeight);
+    const ratio=Math.min(1,availableWidth/Math.max(1,width),availableHeight/Math.max(1,height));
+    if(ratio>=.995)break;
+    score.style.setProperty('font-size',Math.max(.1,parseFloat(getComputedStyle(score).fontSize)*ratio*.97)+'px','important');
+   }
   });
  }
  function scheduleStandbyFit(target){requestAnimationFrame(()=>fitStandbyScores(target));}

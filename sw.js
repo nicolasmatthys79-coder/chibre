@@ -1,6 +1,6 @@
 "use strict";
-const CACHE="chibre-v4.234-20261126";
-const FILES=["./standby.js?v=4.234","./settings.js?v=4.234","./mise.html","./responsive.css?v=4.234","./theme.css?v=4.234","./theme.js?v=4.234","./","./index.html","./comment-ca-marche.html","./calcul-pomme.html","./i18n.js?v=4.234","./manifest.webmanifest","./icon-red-192-v481.png","./icon-red-512-v481.png","./icon-192.png","./icon-512.png"];
+const CACHE="chibre-v4.235-20261126";
+const FILES=["./standby.js?v=4.235","./settings.js?v=4.235","./mise.html","./responsive.css?v=4.235","./theme.css?v=4.235","./theme.js?v=4.235","./","./index.html","./comment-ca-marche.html","./calcul-pomme.html","./i18n.js?v=4.235","./manifest.webmanifest","./icon-red-192-v481.png","./icon-red-512-v481.png","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(file=>new Request(file,{cache:"reload"})))).then(()=>self.skipWaiting()));
 });
