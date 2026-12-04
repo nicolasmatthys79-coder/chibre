@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#174c3c">
 <meta name="description" content="Feuille de score Chibre installable sur téléphone Android.">
-<link rel="manifest" href="manifest.webmanifest?v=4.225">
+<link rel="manifest" href="manifest.webmanifest?v=4.233">
 <link rel="apple-touch-icon" href="icon-red-192-v481.png">
 <link rel="icon" href="icon-red-192-v481.png">
 <title>Chibre Suisse</title>
@@ -478,7 +478,7 @@ h1{font-family:Georgia,serif}
 #slateManualForm>div:last-child{display:flex;gap:12px}#slateManualForm>div:last-child>button{flex:1 1 0;width:0;min-width:0}#roundDoubleToggle{white-space:nowrap;font-size:14px;padding:6px 10px}.double-active{background:#174c3c!important;color:#fff!important}.round .num{position:relative}.round-double-badge{display:block;font:700 17px/18px Arial,sans-serif;white-space:nowrap;letter-spacing:1px}.round .num>.round-double-badge{position:absolute;top:100%;left:50%;transform:translateX(-50%)}.slate-round-numbers>span:has(.round-double-badge){line-height:18px;margin-bottom:18px}.slate-round-numbers .round-double-badge{width:auto;line-height:18px}.slate-double-toggle{min-width:0;min-height:60px;font-size:13px;padding:14px 12px}.mise-open{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1.5px solid currentColor;border-radius:5px;color:inherit;text-decoration:none;font:700 20px/1 Arial,sans-serif}.slate-mise-open{position:absolute;left:calc(50% + 56px);top:50%;transform:translateY(-50%);z-index:3;background:#151a18;color:#f4f0e4}.mise-entry,.mise-goals,.mise-back{display:none}.mise-page .mise-entry{display:flex;align-items:center;gap:10px;font-weight:700}.mise-entry input{width:110px;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;font:inherit}.mise-page .mise-goals{display:none;flex-basis:100%;margin:0;text-align:center;font-size:12px}.mise-page .mise-back{display:inline-block;color:inherit;font-size:14px}.mise-page .mode-apple,.mise-page #mode1000,.mise-page #mode1500,.mise-page #roundDoubleToggle,.mise-page .mise-open,.mise-page #slateDoubleToggle{display:none!important}.game-mode-row{position:relative}.game-mode-row>.mise-open{position:absolute;right:8px;top:50%;transform:translateY(-50%)}.slate-mise-open{left:auto;right:10px}.mise-page .title-row{position:relative;justify-content:center}.mise-page .title-row h1{width:100%;text-align:center;margin-left:0;margin-right:0}.mise-page .title-row .language-picker{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .slate-numeric-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}.slate-numeric-keypad[hidden]{display:none}.slate-numeric-keypad button{min-width:0;min-height:36px;padding:5px;font:600 22px/1.1 system-ui,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--paper,#fff);color:var(--ink,#17221c)}.slate-entry-oriented.slate-entry-reversed{max-height:calc(100dvh - 16px);overflow:auto}
 </style>
-<link rel="stylesheet" href="theme.css?v=4.225"><script src="theme.js?v=4.225"></script><link rel="stylesheet" href="responsive.css?v=4.225"></head>
+<link rel="stylesheet" href="theme.css?v=4.233"><script src="theme.js?v=4.233"></script><link rel="stylesheet" href="responsive.css?v=4.233"></head>
 <body>
 <dialog id="trumpRequiredDialog" class="language-dialog" aria-labelledby="trumpRequiredTitle"><button type="button" class="trump-dialog-close" onclick="dismissTrumpChoice(event)" data-i18n-aria-label="cancel" aria-label="Annuler">×</button><h2 id="trumpRequiredTitle" data-i18n="trump_guide">Qui fait Atout ?</h2><div style="display:flex;gap:12px;justify-content:center"><button type="button" id="trumpChooseA" onclick="confirmInitialTrump('a')" style="background:#c8e6d5"></button><button type="button" id="trumpChooseB" onclick="confirmInitialTrump('b')" style="background:#edc6cd"></button></div></dialog>
 
@@ -526,7 +526,7 @@ h1{font-family:Georgia,serif}
     <h1>Chibre Jass <span class="language-flag" aria-label="Suisse">🇨🇭</span></h1>
 
     
-    <span class="language-picker app-menu"><button type="button" id="menuToggle" class="app-menu-toggle" aria-expanded="false" aria-controls="languageChoices" data-i18n-aria-label="menu"><span class="menu-dots" aria-hidden="true">⋮</span><span class="menu-word" data-i18n="menu">Menu</span></button><span id="languageChoices" class="language-choices" hidden><button type="button" class="language-menu-title language-submenu-toggle" aria-expanded="false" aria-controls="languageList" onclick="toggleLanguageList()"><span data-i18n="language_menu">Langue</span><span class="menu-language-flags" aria-hidden="true">🇫🇷 🇩🇪 🇮🇹 🇬🇧</span></button><div id="languageList" class="language-list"><button type="button" data-language="fr" aria-pressed="true"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-language="de" aria-pressed="false"><span aria-hidden="true">🇩🇪</span> Deutsch</button><button type="button" data-language="it" aria-pressed="false"><span aria-hidden="true">🇮🇹</span> Italiano</button><button type="button" data-language="rm" aria-pressed="false"><span aria-hidden="true">🇨🇭</span> Rumantsch</button><button type="button" data-language="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button></div><button type="button" id="optionsToggle" onclick="toggleAppOptions()" aria-expanded="false" aria-controls="appOptions" data-i18n="options_menu">Options</button><div id="appOptions" hidden><button type="button" class="trump-menu-choice" onclick="toggleTrumpGuide();positionLanguageMenu()" aria-pressed="false"><span data-i18n="trump_guide">Qui fait Atout ?</span><span id="trumpGuideStatus" aria-hidden="true">✕</span></button><button type="button" class="rounds-menu-choice" onclick="toggleMenuRounds()" aria-pressed="true"><span data-i18n="show_slate_rounds">N° des donne dans ardoise</span><span id="menuRoundsStatus" aria-hidden="true">✓</span></button><div class="double-mode-options" role="group"><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="enterDoubleChoice" onclick="selectDoubleEntryMode(true)" aria-pressed="false"><span data-i18n="enter_double">Inscrire pts doublés</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="displayDoubleChoice" onclick="selectDoubleEntryMode(false)" aria-pressed="true"><span data-i18n="display_double">Doubler pts à l’affichage</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button></div></div><button type="button" id="darkModeToggle" role="switch" aria-checked="false"><span data-i18n="dark_mode">Mode sombre</span><span class="dark-mode-switch" aria-hidden="true"><span id="darkModeStatus">OFF</span><span class="dark-mode-knob"></span></span></button><a class="menu-help" href="./comment-ca-marche.html" data-i18n="help">Comment ça marche ?</a><div class="menu-version">V4.225</div></span></span>
+    <span class="language-picker app-menu"><button type="button" id="menuToggle" class="app-menu-toggle" aria-expanded="false" aria-controls="languageChoices" data-i18n-aria-label="menu"><span class="menu-dots" aria-hidden="true">⋮</span><span class="menu-word" data-i18n="menu">Menu</span></button><span id="languageChoices" class="language-choices" hidden><button type="button" class="language-menu-title language-submenu-toggle" aria-expanded="false" aria-controls="languageList" onclick="toggleLanguageList()"><span data-i18n="language_menu">Langue</span><span class="menu-language-flags" aria-hidden="true">🇫🇷 🇩🇪 🇮🇹 🇬🇧</span></button><div id="languageList" class="language-list"><button type="button" data-language="fr" aria-pressed="true"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-language="de" aria-pressed="false"><span aria-hidden="true">🇩🇪</span> Deutsch</button><button type="button" data-language="it" aria-pressed="false"><span aria-hidden="true">🇮🇹</span> Italiano</button><button type="button" data-language="rm" aria-pressed="false"><span aria-hidden="true">🇨🇭</span> Rumantsch</button><button type="button" data-language="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button></div><button type="button" id="optionsToggle" onclick="toggleAppOptions()" aria-expanded="false" aria-controls="appOptions" data-i18n="options_menu">Options</button><div id="appOptions" hidden><button type="button" class="trump-menu-choice" onclick="toggleTrumpGuide();positionLanguageMenu()" aria-pressed="false"><span data-i18n="trump_guide">Qui fait Atout ?</span><span id="trumpGuideStatus" aria-hidden="true">✕</span></button><button type="button" class="rounds-menu-choice" onclick="toggleMenuRounds()" aria-pressed="true"><span data-i18n="show_slate_rounds">N° des donne dans ardoise</span><span id="menuRoundsStatus" aria-hidden="true">✓</span></button><div class="double-mode-options" role="group"><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="enterDoubleChoice" onclick="selectDoubleEntryMode(true)" aria-pressed="false"><span data-i18n="enter_double">Inscrire pts doublés</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="displayDoubleChoice" onclick="selectDoubleEntryMode(false)" aria-pressed="true"><span data-i18n="display_double">Doubler pts à l’affichage</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button></div></div><button type="button" id="darkModeToggle" role="switch" aria-checked="false"><span data-i18n="dark_mode">Mode sombre</span><span class="dark-mode-switch" aria-hidden="true"><span id="darkModeStatus">OFF</span><span class="dark-mode-knob"></span></span></button><a class="menu-help" href="./comment-ca-marche.html" data-i18n="help">Comment ça marche ?</a><div class="menu-version">V4.233</div></span></span>
 
   </div>
   
@@ -584,10 +584,10 @@ h1{font-family:Georgia,serif}
  </div>
 
  <!-- FIN DE LA PAGE HISTORIQUE -->
-<script src="./i18n.js?v=4.225"></script>
+<script src="./i18n.js?v=4.233"></script>
 <script>
 "use strict";
-const MAX=157, NROUNDS=12;
+const MAX=157, NROUNDS=15;
 const announcements=[
  {key:"stock",label:"Stöck",value:20},
  {key:"20",label:"20",value:20},
@@ -642,7 +642,7 @@ function showWinner(name,total,threshold){
 function load(){
  try{
   const x=JSON.parse(localStorage.getItem(GAME_STORAGE_KEY));
-  if(x && Array.isArray(x.rounds) && x.rounds.length===NROUNDS) state=x;
+  if(x && Array.isArray(x.rounds) && x.rounds.length>0){while(x.rounds.length<NROUNDS)x.rounds.push({a:null,b:null});state=x;}
  }catch(e){}
  if(IS_MISE){state.mise=Number.isSafeInteger(state.mise)&&state.mise>0?state.mise:1000;state.trumpGuide=true;state.roundDoubleVersion=1;state.roundFactors=[];if(state.miseDraftPending===undefined)state.miseDraftPending=!state.trumpConfirmed&&!state.rounds.some(r=>r.a!==null&&r.b!==null);}
  initRoundDouble();
@@ -689,7 +689,11 @@ function renderMise(){
  goal.textContent=state.miseTeam?["A","B"].map(team=>teamName(team)+" : "+teamGoal(team)+" "+t("points")).join(" · "):t("mise_explain");
 }
 
+function ensureNextRound(){
+ if(!state.winnerTeam&&!targetReached()&&state.rounds.every(round=>round.a!==null&&round.b!==null))state.rounds.push({a:null,b:null});
+}
 function save(){
+ ensureNextRound();
  miseIsLocked();
  recordWinner();
  state.nameA=document.getElementById("nameA").value||"";
@@ -697,7 +701,7 @@ function save(){
  localStorage.setItem(GAME_STORAGE_KEY,JSON.stringify(state));
 }
 function factor(){return 1;}
-function currentDoubleRound(){const i=state.rounds.findIndex(r=>r.a===null&&r.b===null);return i<0?NROUNDS-1:i;}
+function currentDoubleRound(){const i=state.rounds.findIndex(r=>r.a===null&&r.b===null);return i<0?state.rounds.length:i;}
 function initRoundDouble(){
  if(state.roundDoubleVersion===1)return;
  const old=state.mode===1500?2:1;
@@ -782,6 +786,7 @@ function setRound(i,team,raw,alreadyDoubled=false){
    showAppMessage(t(alreadyDoubled?"double_entry_invalid":"validation"));
    render();return;
  }
+ autoDoubleSuit(i);
  const wasCompleted=r.a!==null&&r.b!==null;
  const other=alreadyDoubled?257-n:(n===257?0:Math.max(0,MAX-n));
  if(wasCompleted)dismissedWinner=null;
@@ -908,17 +913,17 @@ function makeAnnouncements(team){
   minus.setAttribute("aria-label",t("decrease",{value:x.key==="match"?t("match"):x.value,team:teamName(team)}));
   plus.setAttribute("aria-label",t("increase",{value:x.key==="match"?t("match"):x.value,team:teamName(team)}));
   minus.disabled=!!state.winnerTeam;plus.disabled=!!state.winnerTeam||(x.key!=="match"&&announcementCapacity(team,x.key)<=0);
-  if(x.key==="stock"){
+  if(["stock","150","200"].includes(x.key)){
    row.classList.add("stock-row");const toggle=document.createElement("button");toggle.type="button";toggle.className="stock-toggle";
-   const selected=!!currentAnnCounters(team).stock;toggle.textContent=selected?"✓":"?";toggle.setAttribute("aria-pressed",String(selected));toggle.setAttribute("aria-label","Stöck : "+t(selected?"yes":"no"));
-   toggle.disabled=!!state.winnerTeam||(!selected&&announcementCapacity(team,"stock")<=0);toggle.onclick=()=>changeAnn(team,"stock",selected?-1:1);row.append(label,toggle);
+   const selected=!!currentAnnCounters(team)[x.key];toggle.textContent=selected?"✓":"?";toggle.setAttribute("aria-pressed",String(selected));toggle.setAttribute("aria-label",(x.key==="stock"?"Stöck":t(x.key==="150"?"four_nines":"four_jacks"))+" : "+t(selected?"yes":"no"));
+   toggle.disabled=!!state.winnerTeam||(!selected&&announcementCapacity(team,x.key)<=0);toggle.onclick=()=>changeAnn(team,x.key,selected?-1:1);row.append(label,toggle);
   }else row.append(label,minus,count,plus);root.appendChild(row);
  });
 }
 function visibleRoundCount(){
  let lastFilled=0;
  state.rounds.forEach((round,index)=>{if(round.a!==null || round.b!==null)lastFilled=index+1;});
- return Math.min(NROUNDS,Math.max(9,lastFilled+(state.winnerTeam?0:1)));
+ return Math.min(state.rounds.length,Math.max(9,lastFilled+(state.winnerTeam?0:1)));
 }
 function toggleAppOptions(){
  const panel=document.getElementById("appOptions");panel.hidden=!panel.hidden;
@@ -962,6 +967,8 @@ function fitRoundSheet(){
  const top=Math.round(sheet.getBoundingClientRect().top+window.scrollY);
  sheet.style.setProperty("--rounds-page-top",top+"px");
  sheet.style.setProperty("--visible-rounds",visibleRoundCount());
+ const list=document.getElementById("rounds");
+ if(list&&window.matchMedia("(max-width:1100px)").matches&&list.clientHeight>0)sheet.style.setProperty("--round-row-height",Math.max(44,Math.floor(list.clientHeight/9))+"px");
 }
 window.addEventListener("resize",()=>requestAnimationFrame(fitRoundSheet));
 let miseWarningOpen=false;
@@ -1048,12 +1055,20 @@ function positionTrumpGuide(){
  head.classList.toggle("with-trump-guide",!!state.trumpGuide);
 }
 window.addEventListener("resize",positionTrumpGuide);
+function renderTrumpSuit(marker){
+ const index=currentDoubleRound(),symbol=roundFactor(index)===2?'♠':state.roundSuits?.[index];
+ marker.replaceChildren();marker.classList.toggle('four-suits',!symbol);
+ const choices=symbol?[symbol]:['♠','♥','♦','♣'];
+ choices.forEach(suit=>{const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');icon.setAttribute('viewBox','0 0 100 110');icon.setAttribute('aria-hidden','true');icon.classList.add('trump-suit-icon');const text=document.createElementNS('http://www.w3.org/2000/svg','text');text.setAttribute('x','50');text.setAttribute('y','88');text.setAttribute('text-anchor','middle');text.setAttribute('font-size','100');text.setAttribute('font-family','Georgia,serif');text.setAttribute('fill',suit==='♥'||suit==='♦'?'#bd302b':'#111');text.textContent=suit;icon.appendChild(text);marker.appendChild(icon);});
+ marker.disabled=false;marker.setAttribute('aria-label',symbol?'Couleur de la manche : '+symbol:'Choisir la couleur de la manche');
+ marker.onclick=event=>{event.stopPropagation();if(trumpTeam()===null&&state.trumpGuide){chooseTrumpFromMarker();return;}openRoundSuit(index);};
+}
 function renderTrumpGuide(){
  positionTrumpGuide();
  const guide=document.getElementById("trumpGuide"),marker=document.getElementById("trumpMarker");
  const status=document.getElementById("trumpGuideStatus");status.textContent=state.trumpGuide?"✓":"✕";status.parentElement.setAttribute("aria-pressed",String(!!state.trumpGuide));
  guide.hidden=IS_MISE?false:!state.trumpGuide;marker.classList.toggle("right",trumpTeam()==="b");marker.classList.toggle("neutral",trumpTeam()===null);
- marker.disabled=trumpChoiceLocked();marker.setAttribute("aria-haspopup","dialog");document.getElementById("trumpTrack").classList.toggle("locked",trumpChoiceLocked());
+ renderTrumpSuit(marker);marker.setAttribute("aria-haspopup","dialog");document.getElementById("trumpTrack").classList.toggle("locked",trumpChoiceLocked());
 }
 function enterRoundPoints(event,index,team,input){
  const touchKeyboard=window.matchMedia("(max-width:600px), (pointer:coarse)").matches;
@@ -1145,11 +1160,28 @@ function setupRoundScoreDisplay(input,index,team){
  input.onblur=()=>{editing=false;showScore();};
  showScore();
 }
+function autoDoubleSuit(index){if(roundFactor(index)!==2)return;state.roundSuits=state.roundSuits||{};state.roundSuits[index]='♠';state.activeRoundSuitIndex=index;}
+function openRoundSuit(index){
+ autoDoubleSuit(index);
+ const suits=[['♠','Pique'],['♥','Cœur'],['♦','Carreau'],['♣','Trèfle']];
+ const dialog=document.createElement('dialog');dialog.className='round-suit-dialog';
+ const title=document.createElement('h2');title.textContent='Manche '+(index+1);dialog.appendChild(title);
+ const choices=document.createElement('div');choices.className='round-suit-choices';
+ suits.forEach(([symbol,label])=>{const button=document.createElement('button');button.type='button';button.textContent=symbol;button.setAttribute('aria-label',label);button.className=(symbol==='♥'||symbol==='♦')?'red-suit':'';button.setAttribute('aria-pressed',String(state.roundSuits?.[index]===symbol));button.onclick=()=>{state.roundSuits=state.roundSuits||{};state.roundSuits[index]=roundFactor(index)===2?'♠':symbol;state.activeRoundSuitIndex=index;save();dialog.close();render();renderSlate();};choices.appendChild(button);});
+ dialog.appendChild(choices);const cancel=document.createElement('button');cancel.type='button';cancel.textContent=t('cancel');cancel.onclick=()=>dialog.close();dialog.appendChild(cancel);
+ dialog.addEventListener('click',event=>{if(event.target===dialog){const box=dialog.getBoundingClientRect();if(event.clientX<box.left||event.clientX>box.right||event.clientY<box.top||event.clientY>box.bottom)dialog.close();}});
+ dialog.addEventListener('close',()=>dialog.remove());document.body.appendChild(dialog);dialog.showModal();
+}
+function bindRoundSuitNumber(element,index){
+ element.setAttribute('role','button');element.tabIndex=0;element.setAttribute('aria-label','Couleur de la manche '+(index+1));
+ element.onclick=()=>openRoundSuit(index);element.onkeydown=event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openRoundSuit(index);}};
+ if(state.roundSuits?.[index])element.title=state.roundSuits[index];
+}
 function makeRounds(){
  const root=document.getElementById("rounds");root.innerHTML="";
  state.rounds.slice(0,visibleRoundCount()).forEach((r,i)=>{
   const row=document.createElement("div");row.className="round";
-  const num=document.createElement("span");num.className="num";num.textContent=i+1;if(roundFactor(i)===2){const badge=document.createElement("small");badge.className="round-double-badge";badge.textContent="♠♠";num.appendChild(badge);}
+  const num=document.createElement("span");num.className="num";num.textContent=i+1;bindRoundSuitNumber(num,i);if(roundFactor(i)===2||(!IS_MISE&&state.mode===1500&&state.roundSuits?.[i]==="♠")){const badge=document.createElement("small");badge.className="round-double-badge";badge.textContent="♠♠";num.appendChild(badge);}
   const a=document.createElement("input");a.className="score";a.type="text";a.pattern="[0-9]*";a.onfocus=()=>{if(requireInitialTrump()){a.blur();return;}a.select();};a.onclick=()=>{if(requireInitialTrump())return;a.select();};a.inputMode="numeric";a.enterKeyHint="next";a.value=r.a===null?"":r.a;a.placeholder="—";a.onchange=()=>setRound(i,"a",a.value,doubleEntry(i));
   const eq=document.createElement("span");eq.className="eq";eq.textContent=":";
   const b=document.createElement("input");b.className="score";b.type="text";b.pattern="[0-9]*";b.onfocus=()=>{if(requireInitialTrump()){b.blur();return;}b.select();};b.onclick=()=>{if(requireInitialTrump())return;b.select();};b.inputMode="numeric";b.enterKeyHint="next";b.value=r.b===null?"":r.b;b.placeholder="—";b.onchange=()=>setRound(i,"b",b.value,doubleEntry(i));
@@ -1171,19 +1203,45 @@ function makeRounds(){
    button.classList.toggle("has-stock",hasStock);
    button.disabled=!played&&(locked||!!state.winnerTeam||targetReached());
    button.classList.toggle("current-trick-ann",!played&&!button.disabled);button.classList.toggle("has-ann-total",total>0);button.classList.toggle("past-ann",played);
-   button.onclick=()=>state.winnerTeam?showRoundAnnouncements(team,i,true):played?showRoundAnnouncements(team,i):openSlateAnnPicker(team);return button;
+   button.onclick=()=>state.winnerTeam?showRoundAnnouncements(team,i,true):played&&victoryLocked?showRoundAnnouncements(team,i):played?openPastRoundAnnPicker(team,i):openSlateAnnPicker(team);return button;
   };
   row.append(announcementButton("A"),a,num,b,announcementButton("B"));root.appendChild(row);
  });
 }
 function renderTeamTotal(id,total,team){const el=document.getElementById(id);el.textContent=String(total);if(state.winnerTeam===team){const trophy=document.createElement("span");trophy.className="score-winner-trophy";trophy.textContent="🏆";if(team==="B")el.prepend(trophy," ");else el.append(" ",trophy);}}
+let lastVisibleCompletedRound=null;
+function keepLatestRoundVisible(force=false){
+ const last=lastCompletedRound(),changed=last!==lastVisibleCompletedRound;
+ lastVisibleCompletedRound=last;
+ if((!force&&!changed)||!window.matchMedia('(max-width:1100px)').matches)return;
+ if(document.querySelector('dialog[open]'))return;
+ const next=state.rounds.findIndex(round=>round.a===null||round.b===null);
+ const index=state.winnerTeam||targetReached()||next<0?last:next;
+ const list=document.getElementById('rounds'),row=list?.children[index];
+ if(!row)return;
+ const bottom=row.getBoundingClientRect().bottom-list.getBoundingClientRect().top+list.scrollTop;
+ list.scrollTop=Math.max(0,bottom-list.clientHeight);
+}
+let roundReturnTimer=null,roundPointerHeld=false;
+function scheduleRoundReturn(){
+ clearTimeout(roundReturnTimer);
+ if(roundPointerHeld)return;
+ roundReturnTimer=setTimeout(()=>{if(!document.hidden)keepLatestRoundVisible(true);},5000);
+}
+window.returnToLatestRound=()=>requestAnimationFrame(()=>{fitRoundSheet();keepLatestRoundVisible(true);scheduleRoundReturn();});
+document.addEventListener('pointerdown',()=>{roundPointerHeld=true;clearTimeout(roundReturnTimer);},{passive:true});
+for(const event of ['pointerup','pointercancel'])document.addEventListener(event,()=>{roundPointerHeld=false;scheduleRoundReturn();},{passive:true});
+for(const event of ['scroll','input','keydown'])document.addEventListener(event,scheduleRoundReturn,{passive:true,capture:true});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)window.returnToLatestRound();});
+scheduleRoundReturn();
 function render(){
  initRoundDouble();
  syncScrollLock();
  renderMise();
  recordWinner();
+ ensureNextRound();
  makeAnnouncements("A");makeAnnouncements("B");makeRounds();renderTrumpGuide();updateDoubleButtons();
- requestAnimationFrame(()=>{fitRoundSheet();fitTeamNames();});
+ requestAnimationFrame(()=>{fitRoundSheet();fitTeamNames();keepLatestRoundVisible();});
  const nA=teamName("A"),nB=teamName("B");
  document.getElementById("labelA").textContent=nA;document.getElementById("labelB").textContent=nB;
  updateAnnouncementTitles();
@@ -1765,9 +1823,10 @@ document.getElementById("slateAnnForm").addEventListener("submit",event=>{
 });
 document.getElementById("slateManualDialog").addEventListener("close",()=>{slateEditContext=null;});
 document.getElementById("slateAnnDialog").addEventListener("close",()=>{slateEditContext=null;});
-let annPickerTeam=null,annPickerDraft={},annPickerEditing=false;
+let annPickerTeam=null,annPickerDraft={},annPickerEditing=false,annPickerRoundIndex=null;
 const annPickerValues=["stock",20,50,100,150,200];
 function annPickerBase(){
+ if(annPickerRoundIndex!==null)return {};
  const entry=annPickerEditing?state.slateLastEntries?.[annPickerTeam]:null;
  const removed=entry?.counterEpoch===(state.annCounterEpoch||0)?entry.selection||{}:{};
  const counts={...currentAnnCounters(annPickerTeam)};
@@ -1776,9 +1835,10 @@ function annPickerBase(){
 }
 function annPickerCapacity(value){
  const base=annPickerBase(),cards=announcementCards[value];
- if(value==="stock")return Math.max(0,1-(base.stock||0)-sharedAnnouncementCount(annPickerTeam,"stock"));
+ const shared=annPickerRoundIndex===null?sharedAnnouncementCount(annPickerTeam,value):(["stock","150","200"].includes(String(value))?(roundAnnSelection(annPickerTeam==="A"?"B":"A",annPickerRoundIndex)[value]||0):0);
+ if(value==="stock")return Math.max(0,1-(base.stock||0)-shared);
  const otherCards=annPickerValues.reduce((sum,key)=>sum+(key===value?0:(annPickerDraft[key]||0)*(announcementCards[key]||0)),0);
- return Math.max(0,Math.min((announcementLimits[value]??Infinity)-(base[value]||0)-sharedAnnouncementCount(annPickerTeam,value),Math.floor((18-announcementCardCount(base)-otherCards)/cards)));
+ return Math.max(0,Math.min((announcementLimits[value]??Infinity)-(base[value]||0)-shared,Math.floor((18-announcementCardCount(base)-otherCards)/cards)));
 }
 
 function annPickerAmount(){return annPickerValues.reduce((sum,value)=>sum+(annPickerDraft[value]||0)*(value==="stock"?20:value),0);}
@@ -1806,6 +1866,11 @@ function renderAnnPicker(){
     card.append(number,symbol);cards.appendChild(card);
    });label.appendChild(cards);
   }
+  if(value===150||value===200){
+   row.classList.add("stock-row");const toggle=document.createElement("button");toggle.type="button";toggle.className="stock-toggle";
+   const selected=!!annPickerDraft[value];toggle.textContent=selected?"✓":"?";toggle.setAttribute("aria-pressed",String(selected));toggle.setAttribute("aria-label",labels[value]+" : "+t(selected?"yes":"no"));toggle.disabled=!selected&&annPickerCapacity(value)<1;
+   toggle.onclick=()=>{if(!selected&&annPickerCapacity(value)<1)return;annPickerDraft[value]=selected?0:1;renderAnnPicker();};row.append(label,toggle);root.appendChild(row);return;
+  }
   const minus=document.createElement("button");minus.type="button";minus.textContent="−";minus.disabled=!(annPickerDraft[value]>0);
   minus.setAttribute("aria-label",t("decrease",{value,team:teamName(annPickerTeam)}));minus.onclick=()=>{annPickerDraft[value]=Math.max(0,(annPickerDraft[value]||0)-1);renderAnnPicker();};
   const count=document.createElement("span");count.textContent=annPickerDraft[value]||0;count.className="count";
@@ -1814,7 +1879,38 @@ function renderAnnPicker(){
  });
  document.getElementById("annPickerTotal").textContent=t("ann")+" : "+annPickerAmount()+" "+t("pts");
 }
+function openPastRoundAnnPicker(team,index){
+ if(state.winnerTeam){showRoundAnnouncements(team,index,true);return;}
+ if(!["A","B"].includes(team)||!Number.isInteger(index)||state.rounds[index]?.a===null||state.rounds[index]?.b===null)return;
+ annPickerRoundIndex=index;annPickerTeam=team;annPickerEditing=true;slateEditContext=null;
+ annPickerDraft=roundAnnSelection(team,index);
+ document.getElementById("annPickerTitle").textContent=t("edit_announcement")+" · "+teamName(team)+" · "+(index+1);
+ renderAnnPicker();orientSlateEntry("annPickerDialog",team);document.getElementById("annPickerDialog").showModal();
+}
+function confirmPastRoundAnnouncements(){
+ const team=annPickerTeam,index=annPickerRoundIndex,old=roundAnnSelection(team,index),aggregate=state[team==="A"?"annA":"annB"];
+ if(!state.slateAnnouncements)state.slateAnnouncements={A:0,B:0};
+ if(!state.slateTwentyPoints)state.slateTwentyPoints={A:0,B:0};
+ if(!state.slateFiftyPoints)state.slateFiftyPoints={A:0,B:0};
+ let delta=0;
+ for(const key of annPickerValues){
+  const before=old[key]||0,after=annPickerDraft[key]||0,unit=key==="stock"?20:Number(key);
+  const fromAggregate=Math.min(before,aggregate[key]||0),fromSlate=before-fromAggregate;
+  aggregate[key]=(aggregate[key]||0)-fromAggregate+after;
+  state.slateAnnouncements[team]=(state.slateAnnouncements[team]||0)-fromSlate*unit;
+  if(key==="stock"||Number(key)===20)state.slateTwentyPoints[team]=Math.max(0,(state.slateTwentyPoints[team]||0)-fromSlate*20);
+  if(Number(key)===50||Number(key)===150)state.slateFiftyPoints[team]=Math.max(0,(state.slateFiftyPoints[team]||0)-fromSlate*50);
+  delta+=(after-before)*unit;
+ }
+ if(!state.roundAnnSelections)state.roundAnnSelections={};
+ if(!state.roundAnnSelections[index])state.roundAnnSelections[index]={};
+ state.roundAnnSelections[index][team]={...annPickerDraft};
+ noteRoundAnnouncement(team,delta,index);
+ const last=state.slateLastEntries?.[team];if(last?.kind==="announcements"&&last.annRoundIndex===index)delete state.slateLastEntries[team];
+ annPickerRoundIndex=null;slateEditContext=null;recordWinner();save();render();renderSlate();document.getElementById("annPickerDialog").close();announceSlateVictory();
+}
 function openSlateAnnPicker(team,editing=false){
+ annPickerRoundIndex=null;
  if(state.winnerTeam){showRoundAnnouncements(team,0,true);return;}
  if(requireInitialTrump())return;
  if(!["A","B"].includes(team))return;
@@ -1828,6 +1924,7 @@ function openSlateAnnPicker(team,editing=false){
  renderAnnPicker();orientSlateEntry("annPickerDialog",team);document.getElementById("annPickerDialog").showModal();
 }
 function confirmAnnPicker(){
+ if(annPickerRoundIndex!==null){if(!state.winnerTeam&&!annPickerValues.some(value=>(annPickerDraft[value]||0)>annPickerCapacity(value)))confirmPastRoundAnnouncements();return;}
  if(requireInitialTrump())return;
  if(state.winnerTeam&&!annPickerEditing){document.getElementById("annPickerDialog").close();return;}
  if(annPickerValues.some(value=>(annPickerDraft[value]||0)>annPickerCapacity(value)))return;
@@ -1889,7 +1986,7 @@ async function requestGameMode(mode){
 }
 function toggleSlateDouble(){
  if(IS_MISE||state.mode!==1500)return;
- if(state.winnerTeam)return;initRoundDouble();const i=currentDoubleRound();state.roundFactors[i]=roundFactor(i)===2?1:2;save();render();renderSlate();
+ if(state.winnerTeam)return;initRoundDouble();const i=currentDoubleRound();state.roundFactors[i]=roundFactor(i)===2?1:2;autoDoubleSuit(i);save();render();renderSlate();
 }
 let showSlateAnnTotals=false;
 try{showSlateAnnTotals=localStorage.getItem("chibre_show_slate_ann_totals")==="true";}catch(error){}
@@ -1934,10 +2031,10 @@ function renderSlate(){
  const completed=nextSlateRound()-1;
  ["A","B"].forEach(team=>{
   const rail=document.getElementById("slateRoundNumbers"+team);rail.innerHTML="";rail.hidden=!showSlateRoundNumbers;
-  for(let i=1;i<=Math.min(12,completed);i++){
-   const number=document.createElement("span");number.textContent=i;if(roundFactor(i-1)===2){const badge=document.createElement("small");badge.className="round-double-badge";badge.textContent="♠♠";number.appendChild(badge);}
-   number.className=i===completed?"current":"";
-   number.setAttribute("aria-label",t("round_label",{number:i,team:teamName(team)}));rail.appendChild(number);
+  for(let i=1;i<=completed;i++){
+   const number=document.createElement("span");number.textContent=i;if(roundFactor(i-1)===2||(!IS_MISE&&state.mode===1500&&state.roundSuits?.[i-1]==="♠")){const badge=document.createElement("small");badge.className="round-double-badge";badge.textContent="♠♠";number.appendChild(badge);}
+   number.className=i===completed?"current":"";bindRoundSuitNumber(number,i-1);
+   rail.appendChild(number);
   }
  });
  const toggle=document.getElementById("slateDoubleToggle");
@@ -1982,7 +2079,7 @@ load();applyLanguage();render();
 
 <script>
 if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")) {
- const APP_VERSION="4.225";
+ const APP_VERSION="4.233";
  let checkingVersion=false;
  async function checkHostedVersion(){
   if(checkingVersion)return;checkingVersion=true;
@@ -2004,4 +2101,4 @@ if ("serviceWorker" in navigator && (location.protocol==="https:" || location.ho
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkHostedVersion();});
 }
 </script>
-<script src="standby.js?v=4.225"></script><script src="settings.js?v=4.225"></script></body></html>
+<script src="standby.js?v=4.233"></script><script src="settings.js?v=4.233"></script></body></html>

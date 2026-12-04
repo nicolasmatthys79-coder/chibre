@@ -700,3 +700,49 @@ html body #appleSlateDialog .mark.crossed::after{width:1.35em!important;min-widt
 /* Trait barré contenu dans la case, quelle que soit la taille du texte. */
 html body.apple-sheet .mark.crossed,html body #appleSlateDialog .mark.crossed{overflow:hidden!important}
 html body.apple-sheet .mark.crossed::after,html body #appleSlateDialog .mark.crossed::after{width:1.35em!important;min-width:0!important;max-width:calc(100% - 10px)!important;box-sizing:border-box;transform:translate(-50%,-50%) rotate(-18deg)}
+
+/* Les manches supplémentaires défilent sous les totaux sans réduire les cases. */
+@media(max-width:1100px){
+ html body .app{height:100dvh;min-height:0}
+ html body .app>.layout{flex:1 1 0;min-height:0;overflow:hidden}
+ html body .app .layout>.rounds{min-height:0;overflow:hidden;display:flex;flex-direction:column}
+ html body .app .rounds #rounds{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior-y:contain;scrollbar-width:thin;grid-template-rows:repeat(var(--visible-rounds,9),var(--round-row-height,48px));grid-auto-rows:var(--round-row-height,48px);align-content:start}
+ html body .app .rounds #rounds>.round{box-sizing:border-box;min-height:0}
+ html body .app .rounds .score{height:100%;max-height:none;box-sizing:border-box}
+}
+
+/* Choix de couleur de la manche et rappel discret sur la veille. */
+.round-suit-dialog{border:1px solid var(--line);border-radius:12px;background:var(--paper,#fffdf8);color:var(--ink,#17211b);text-align:center;padding:20px;width:min(360px,calc(100vw - 24px))}
+.round-suit-dialog h2{margin:0 0 16px;font-size:22px}.round-suit-choices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
+.round-suit-choices button{font:40px/1.2 Georgia,serif;min-width:0;min-height:64px;padding:4px;border:1px solid var(--line);border-radius:8px;background:var(--paper,#fffdf8);color:var(--ink,#17211b)}
+.round-suit-choices button.red-suit{color:#bd302b}.round-suit-choices button[aria-pressed=true]{outline:2px solid #36816b}
+.num[role=button],.slate-round-numbers [role=button]{cursor:pointer}.num[role=button]:focus-visible,.slate-round-numbers [role=button]:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.standby-suit{position:absolute;top:50%;transform:translateY(-50%);font:clamp(60px,20vw,150px)/1 Georgia,serif;color:currentColor;opacity:.12;pointer-events:none;z-index:0}
+.standby-suit-left{left:6%}.standby-suit-right{right:6%}.standby-screen .standby-team{position:relative;z-index:1}
+
+.standby-screen .standby-suit{color:#e5e9e6;opacity:.24}.standby-screen .standby-suit.red-suit{color:#ef4545;opacity:.35}
+
+/* Symboles de veille trois fois plus grands ; le séparateur reste entre eux. */
+html body #standbyScreen .standby-suit{font-size:clamp(180px,60vw,450px);width:44%;text-align:center;line-height:1}
+html body #standbyScreen .standby-suit-left{left:0;right:auto}
+html body #standbyScreen .standby-suit-right{right:0;left:auto}
+html body #standbyScreen:not(.apple-standby):has(.standby-suit:not([hidden]))::after{left:44%;right:44%}
+
+/* Chaque couleur suit le sens de lecture de son équipe. */
+html body #standbyScreen .standby-suit[data-team="B"]{transform:translateY(-50%) rotate(180deg)}
+html body #standbyScreen .standby-suit[data-team="A"]{transform:translateY(-50%)}
+
+/* La carte d’atout présente les quatre couleurs au début de chaque manche. */
+html body .head.with-trump-guide #trumpMarker .trump-suit-icon{display:block;width:88%;height:84%;min-width:0;max-width:none;flex:0 1 auto;overflow:visible}
+html body .head.with-trump-guide #trumpMarker.four-suits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:0;padding:3px}
+html body .head.with-trump-guide #trumpMarker.four-suits .trump-suit-icon{width:100%;height:100%}
+
+
+/* Les annonces archivées gardent les couleurs de leur équipe. */
+html body .app .round .round-ann-button.past-ann{opacity:1!important}
+
+/* Les couleurs de veille restent entières, y compris sur les petits écrans. */
+html body #standbyScreen .standby-suit{box-sizing:border-box;width:38%;font-size:min(40vw,32dvh,300px);line-height:1.15;text-align:center;padding:8px 0}
+html body #standbyScreen .standby-suit-left{left:4%;right:auto}
+html body #standbyScreen .standby-suit-right{right:4%;left:auto}
+html body #standbyScreen:not(.apple-standby):has(.standby-suit:not([hidden]))::after{left:44%;right:44%}

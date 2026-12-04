@@ -50,6 +50,9 @@
    scheduleStandbyFit(target);if(preview)page.querySelector('output').textContent=prefs.dim+' %';return;
   }
 
+  const suitIndex=roundFactor(currentDoubleRound())===2?currentDoubleRound():state.activeRoundSuitIndex;
+  const suit=roundFactor(suitIndex)===2?'♠':state.roundSuits?.[suitIndex];
+  for(const side of ['left','right']){let mark=target.querySelector('.standby-suit-'+side);if(!mark){mark=document.createElement('span');mark.className='standby-suit standby-suit-'+side;mark.setAttribute('aria-hidden','true');target.appendChild(mark);}mark.textContent=['♠','♥','♦','♣'].includes(suit)?suit:'';mark.hidden=!mark.textContent;mark.classList.toggle('red-suit',suit==='♥'||suit==='♦');mark.dataset.team=side==='left'?'B':'A';}
   const miseMode=document.body.classList.contains('mise-page');target.classList.toggle('mise-standby',miseMode);
   for(const team of ['A','B']){const name=target.querySelector('[data-team-name="'+team+'"]'),total=target.querySelector('[data-team-score="'+team+'"]');name.hidden=!prefs.names;name.textContent=teamName(team);const hasMiseGoal=miseMode&&initialMiseTeam()===team.toLowerCase();total.replaceChildren(document.createTextNode(score(team)));if(hasMiseGoal){const goal=document.createElement('span');goal.className='standby-goal';goal.textContent=' / '+(state.miseDraftPending?'?':teamGoal(team));total.appendChild(goal);}total.setAttribute('aria-label',hasMiseGoal?'Points gagnés / Objectif':'Points');winnerTrophy(total.closest('.standby-team'),String(state.winnerTeam||'').toLowerCase()===team.toLowerCase());}
   scheduleStandbyFit(target);if(preview)page.querySelector('output').textContent=prefs.dim+' %';
@@ -73,7 +76,7 @@
   page.querySelectorAll('[data-standby-mode]').forEach(b=>b.onclick=()=>{prefs.mode=b.dataset.standbyMode;persist();});
   page.querySelector('select').onchange=e=>{prefs.delay=Number(e.target.value);persist();};page.querySelector('input[type=range]').oninput=e=>{prefs.dim=Number(e.target.value);persist();};page.querySelector('input[type=checkbox]').onchange=e=>{prefs.names=e.target.checked;persist();};
   screen=document.createElement('dialog');screen.id='standbyScreen';screen.className='standby-screen';screen.setAttribute('aria-label','Scores en veille');screen.innerHTML=totals+'<small>Touchez l’écran pour réactiver l’ardoise</small>';document.body.appendChild(screen);
-  screen.addEventListener('pointerdown',e=>{e.preventDefault();e.stopImmediatePropagation();swallowUntil=Date.now()+600;hide();},true);screen.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();},true);screen.addEventListener('cancel',()=>{lastActivity=Date.now();});screen.addEventListener('close',()=>{window.AndroidSettings?.standbyScreen?.(false);lastActivity=Date.now();});
+  screen.addEventListener('pointerdown',e=>{e.preventDefault();e.stopImmediatePropagation();swallowUntil=Date.now()+600;hide();},true);screen.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();},true);screen.addEventListener('cancel',()=>{lastActivity=Date.now();});screen.addEventListener('close',()=>{window.AndroidSettings?.standbyScreen?.(false);lastActivity=Date.now();window.returnToLatestRound?.();});
   window.openStandbySettings=()=>{render();page.showModal();scheduleStandbyFit(page.querySelector('.standby-preview'));};
   for(const event of ['pointerdown','keydown','input','wheel'])document.addEventListener(event,()=>{if(!screen.open)lastActivity=Date.now();},{capture:true,passive:true});
   document.addEventListener('click',e=>{if(Date.now()<swallowUntil){e.preventDefault();e.stopImmediatePropagation();}},true);
