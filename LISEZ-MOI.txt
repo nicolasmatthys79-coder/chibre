@@ -1,5 +1,5 @@
-CHIBRE JASS — V4.237
+CHIBRE JASS — V4.238
 
 Décompressez cette archive et transférez tous les fichiers dans le dossier actuel du site, à côté de index.html, en remplaçant les anciens fichiers. Ne créez pas de sous-dossier supplémentaire.
 
-Conservez la même adresse du site et les données du navigateur pour garder les parties enregistrées. Rechargez le site après transfert : le menu doit afficher V4.237. HTTPS est nécessaire pour le mode hors ligne.
+Conservez la même adresse du site et les données du navigateur pour garder les parties enregistrées. Rechargez le site après transfert : le menu doit afficher V4.238. HTTPS est nécessaire pour le mode hors ligne.
