@@ -1,6 +1,15 @@
 "use strict";
 const TRANSLATIONS={
   "fr": {
+    "help_suit_title": "Choisir l’enseigne",
+    "help_suit_body": "Touchez le numéro de la manche active ou la carte d’atout pour choisir ♠, ♥, ♦ ou ♣. Les autres manches ne sont pas modifiables. En mode 1500, un appui sur ♠ active le pique double ; un second le désactive. En mode 1000, le pique reste simple. L’enseigne choisie apparaît aussi en mode veille.",
+    "back_short": "Retour",
+    "settings_title": "Paramètres",
+    "settings_display": "Affichage",
+    "settings_privacy": "Protection des données",
+    "settings_privacy_body": "Les prénoms, scores, parties et réglages restent enregistrés sur votre appareil. Ils ne sont pas transmis au développeur. Aucun compte, publicité ou suivi publicitaire n’est nécessaire.",
+    "settings_privacy_delete": "Vous pouvez supprimer les parties dans l’historique ou effacer les données de l’application dans les réglages de votre appareil.",
+    "settings_privacy_link": "Consulter la politique de confidentialité",
     "help_standby_title": "Mode veille",
     "help_standby_body": "Dans les paramètres, le mode veille affiche les scores sur fond noir après le délai choisi, même en fin de partie. Réglez l’assombrissement du texte et touchez l’écran pour revenir au jeu.",
     "show_slate_ann_totals": "Total annonces en fin de partie",
@@ -170,6 +179,15 @@ const TRANSLATIONS={
     "winner_announcements": "Annonces : {points} {unit}"
   },
   "de": {
+    "help_suit_title": "Farbe wählen",
+    "help_suit_body": "Tippen Sie auf die Nummer der aktiven Runde oder die Trumpfkarte, um ♠, ♥, ♦ oder ♣ zu wählen. Andere Runden sind gesperrt. Im 1500-Punkte-Modus aktiviert ein Tippen auf ♠ die Verdoppelung, ein zweites deaktiviert sie. Im 1000-Punkte-Modus bleibt Pik einfach. Die gewählte Farbe erscheint auch im Ruhemodus.",
+    "back_short": "Zurück",
+    "settings_title": "Einstellungen",
+    "settings_display": "Anzeige",
+    "settings_privacy": "Datenschutz",
+    "settings_privacy_body": "Vornamen, Punkte, Spiele und Einstellungen bleiben auf Ihrem Gerät gespeichert. Sie werden nicht an den Entwickler übermittelt. Ein Konto, Werbung oder Werbetracking ist nicht erforderlich.",
+    "settings_privacy_delete": "Sie können Spiele im Verlauf löschen oder die App-Daten in den Einstellungen Ihres Geräts entfernen.",
+    "settings_privacy_link": "Datenschutzerklärung lesen",
     "help_standby_title": "Ruhemodus",
     "help_standby_body": "In den Einstellungen zeigt der Ruhemodus nach der gewählten Wartezeit die Punkte auf schwarzem Hintergrund, auch nach Spielende. Die Texthelligkeit lässt sich anpassen. Zum Spiel zurückkehren: Bildschirm berühren.",
     "show_slate_ann_totals": "Weissumme am Spielende",
@@ -339,6 +357,15 @@ const TRANSLATIONS={
     "winner_announcements": "Weis: {points} {unit}"
   },
   "it": {
+    "help_suit_title": "Scegliere il seme",
+    "help_suit_body": "Tocca il numero del turno attivo o la carta dell’atout per scegliere ♠, ♥, ♦ o ♣. Gli altri turni non sono modificabili. In modalità 1500, un tocco su ♠ attiva il raddoppio e un secondo lo disattiva. In modalità 1000, picche resta semplice. Il seme scelto appare anche in modalità riposo.",
+    "back_short": "Indietro",
+    "settings_title": "Impostazioni",
+    "settings_display": "Visualizzazione",
+    "settings_privacy": "Protezione dei dati",
+    "settings_privacy_body": "Nomi, punti, partite e impostazioni restano salvati sul dispositivo. Non vengono trasmessi allo sviluppatore. Non sono necessari account, pubblicità o tracciamento pubblicitario.",
+    "settings_privacy_delete": "Puoi eliminare le partite dalla cronologia o cancellare i dati dell’app nelle impostazioni del dispositivo.",
+    "settings_privacy_link": "Leggi l’informativa sulla privacy",
     "help_standby_title": "Modalità riposo",
     "help_standby_body": "Nelle impostazioni, la modalità riposo mostra i punteggi su sfondo nero dopo il tempo scelto, anche a partita finita. Regolate la luminosità del testo e toccate lo schermo per tornare al gioco.",
     "show_slate_ann_totals": "Totale annunci a fine partita",
@@ -508,6 +535,15 @@ const TRANSLATIONS={
     "winner_announcements": "Annunci: {points} {unit}"
   },
   "rm": {
+    "help_suit_title": "Tscherner la colur",
+    "help_suit_body": "Tutgai il numer da la runda activa u la carta da trumf per tscherner ♠, ♥, ♦ u ♣. Las autras rundas na pon betg vegnir midadas. En il modus 1500 activescha in clic sin ♠ la dublegiada, in segund la deactivescha. En il modus 1000 resta palas simpel. La colur tschernida cumpara er en il modus da paus.",
+    "back_short": "Enavos",
+    "settings_title": "Parameters",
+    "settings_display": "Visualisaziun",
+    "settings_privacy": "Protecziun da datas",
+    "settings_privacy_body": "Prenums, puncts, partidas e parameters restan memorisads sin Voss apparat. Els na vegnan betg transmess al sviluppader. I na dovra nagin conto, reclama u fastizs da reclama.",
+    "settings_privacy_delete": "Vus pudais stizzar las partidas en la cronologia u las datas da l’app en ils parameters da Voss apparat.",
+    "settings_privacy_link": "Leger la decleraziun da protecziun da datas",
     "help_standby_title": "Modus da pausa",
     "help_standby_body": "En ils parameters mussa il modus da pausa ils puncts sin fund nair suenter il temp tschernì, era a la fin dal gieu. Regleschai la glisch dal text e tutgai il monitur per turnar al gieu.",
     "show_slate_ann_totals": "Total annunzias a la fin dal gieu",
@@ -677,6 +713,15 @@ const TRANSLATIONS={
     "winner_announcements": "Annunzias: {points} {unit}"
   },
   "en": {
+    "help_suit_title": "Choose the suit",
+    "help_suit_body": "Tap the active round number or the trump card to choose ♠, ♥, ♦ or ♣. Other rounds cannot be changed. In 1500 mode, tapping ♠ turns double spades on; tapping it again turns it off. In 1000 mode, spades stays single. The chosen suit also appears in standby mode.",
+    "back_short": "Back",
+    "settings_title": "Settings",
+    "settings_display": "Display",
+    "settings_privacy": "Data protection",
+    "settings_privacy_body": "Names, scores, games and settings remain stored on your device. They are not sent to the developer. No account, advertising or advertising tracking is required.",
+    "settings_privacy_delete": "You can delete games from the history or clear the app data in your device settings.",
+    "settings_privacy_link": "Read the privacy policy",
     "help_standby_title": "Standby mode",
     "help_standby_body": "In settings, standby mode shows scores on a black background after the chosen delay, even after the game ends. Adjust text dimming and tap the screen to return to the game.",
     "show_slate_ann_totals": "Announcement total at game end",
