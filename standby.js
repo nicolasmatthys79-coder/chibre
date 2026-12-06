@@ -65,7 +65,8 @@
   }
 
   const suitIndex=state.winnerTeam?lastCompletedRound():currentDoubleRound();
-  const suit=roundFactor(suitIndex)===2?'♠':(state.roundSuits?.[suitIndex]||null);
+  // Only display a suit recorded for this round, never infer it from the scoring mode.
+  const suit=state.roundSuits?.[suitIndex]||null;
   for(const side of ['left','right']){let mark=target.querySelector('.standby-suit-'+side);if(!mark){mark=document.createElement('span');mark.className='standby-suit standby-suit-'+side;mark.setAttribute('aria-hidden','true');target.appendChild(mark);}mark.textContent=['♠','♥','♦','♣'].includes(suit)?suit:'';mark.hidden=!mark.textContent;mark.classList.toggle('red-suit',suit==='♥'||suit==='♦');mark.dataset.team=side==='left'?'B':'A';}
   const miseMode=document.body.classList.contains('mise-page');target.classList.toggle('mise-standby',miseMode);
   for(const team of ['A','B']){const name=target.querySelector('[data-team-name="'+team+'"]'),total=target.querySelector('[data-team-score="'+team+'"]');name.hidden=!prefs.names;name.textContent=teamName(team);const hasMiseGoal=miseMode&&initialMiseTeam()===team.toLowerCase();total.replaceChildren(document.createTextNode(score(team)));if(hasMiseGoal){const goal=document.createElement('span');goal.className='standby-goal';goal.textContent=' / '+(state.miseDraftPending?'?':teamGoal(team));total.appendChild(goal);}total.setAttribute('aria-label',hasMiseGoal?'Points gagnés / Objectif':'Points');winnerTrophy(total.closest('.standby-team'),String(state.winnerTeam||'').toLowerCase()===team.toLowerCase());}
