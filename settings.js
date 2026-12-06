@@ -16,6 +16,7 @@
  function row(icon,label,action,status){
   const b=document.createElement('button');b.type='button';b.className='settings-row';
   const i=document.createElement('span');i.className='settings-icon';if(icon.includes('♠'))i.classList.add('settings-spades');if(icon==='Aa')i.classList.add('settings-font-icon');i.textContent=icon;
+  if(label==='show_slate_suits'){i.classList.remove('settings-spades');i.classList.add('settings-suit-grid');i.setAttribute('aria-hidden','true');i.replaceChildren();for(const suit of ['♠','♥','♦','♣']){const mark=document.createElement('span');mark.textContent=suit;if(suit==='♥'||suit==='♦')mark.className='red-suit';i.appendChild(mark);}}
   const l=document.createElement('strong');l.dataset.i18n=label;l.textContent=t(label);const end=document.createElement('span');end.className=status?'settings-switch':'settings-value';
   b.append(i,l,end);if(status){b.setAttribute('role','switch');b.dataset.switch='true';}
   b.onclick=()=>{action();refresh();};rows.appendChild(b);return{b,end,status};
@@ -29,6 +30,8 @@
  const standby=row('☼','help_standby_title',()=>window.openStandbySettings());standby.end.textContent='›';
  // Conserver aussi le réglage existant des numéros de plis.
  controls.push(row('≡','show_slate_rounds',()=>document.querySelector('.rounds-menu-choice').click(),()=>document.querySelector('.rounds-menu-choice').getAttribute('aria-pressed')==='true'));
+ function slateSuitsEnabled(){try{return localStorage.getItem('chibre_show_slate_suits')==='true';}catch(error){return false;}}
+ controls.push(row('♠','show_slate_suits',()=>{try{localStorage.setItem('chibre_show_slate_suits',String(!slateSuitsEnabled()));}catch(error){}if(typeof renderSlate==='function')renderSlate();},slateSuitsEnabled));
  const languages=page.querySelector('.settings-languages');
  for(const original of document.querySelectorAll('#languageList button')){const b=document.createElement('button');b.type='button';b.textContent=original.textContent;b.onclick=()=>{original.click();languages.hidden=true;};languages.appendChild(b);}
  page.querySelector('.settings-language').onclick=()=>{languages.hidden=!languages.hidden;};

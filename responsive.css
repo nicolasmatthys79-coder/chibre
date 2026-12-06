@@ -773,3 +773,9 @@ html body #standbySettings .standby-preview .standby-suit.red-suit{color:#ef4545
 html body #standbySettings .standby-preview .standby-suit-left{left:4%}
 html body #standbySettings .standby-preview .standby-suit-right{right:4%}
 html body #standbySettings .standby-preview .standby-suit[data-team="B"]{transform:translateY(-50%) rotate(180deg)}
+
+/* Icône du choix d’atout : quatre enseignes dans un carré. */
+#settingsPage .settings-icon.settings-suit-grid{display:grid!important;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);width:28px!important;min-width:28px!important;height:28px!important;gap:0;border:1px solid currentColor;border-radius:3px;box-sizing:border-box;padding:2px;font:13px/1 Georgia,serif!important}
+#settingsPage .settings-suit-grid>span{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
+#settingsPage .settings-suit-grid>.red-suit{color:#bd302b}
+html[data-theme="dark"] #settingsPage .settings-suit-grid>.red-suit{color:#ff7777}

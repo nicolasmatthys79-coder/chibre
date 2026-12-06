@@ -1,6 +1,7 @@
 "use strict";
 const TRANSLATIONS={
   "fr": {
+    "show_slate_suits": "Afficher choix atout dans ardoise",
     "help_suit_title": "Choisir l’enseigne",
     "help_suit_body": "Touchez le numéro de la manche active ou la carte d’atout pour choisir ♠, ♥, ♦ ou ♣. Les autres manches ne sont pas modifiables. En mode 1500, un appui sur ♠ active le pique double ; un second le désactive. En mode 1000, le pique reste simple. L’enseigne choisie apparaît aussi en mode veille.",
     "back_short": "Retour",
@@ -179,6 +180,7 @@ const TRANSLATIONS={
     "winner_announcements": "Annonces : {points} {unit}"
   },
   "de": {
+    "show_slate_suits": "Trumpfwahl auf der Tafel anzeigen",
     "help_suit_title": "Farbe wählen",
     "help_suit_body": "Tippen Sie auf die Nummer der aktiven Runde oder die Trumpfkarte, um ♠, ♥, ♦ oder ♣ zu wählen. Andere Runden sind gesperrt. Im 1500-Punkte-Modus aktiviert ein Tippen auf ♠ die Verdoppelung, ein zweites deaktiviert sie. Im 1000-Punkte-Modus bleibt Pik einfach. Die gewählte Farbe erscheint auch im Ruhemodus.",
     "back_short": "Zurück",
@@ -357,6 +359,7 @@ const TRANSLATIONS={
     "winner_announcements": "Weis: {points} {unit}"
   },
   "it": {
+    "show_slate_suits": "Mostrare la scelta dell’atout sulla lavagna",
     "help_suit_title": "Scegliere il seme",
     "help_suit_body": "Tocca il numero del turno attivo o la carta dell’atout per scegliere ♠, ♥, ♦ o ♣. Gli altri turni non sono modificabili. In modalità 1500, un tocco su ♠ attiva il raddoppio e un secondo lo disattiva. In modalità 1000, picche resta semplice. Il seme scelto appare anche in modalità riposo.",
     "back_short": "Indietro",
@@ -535,6 +538,7 @@ const TRANSLATIONS={
     "winner_announcements": "Annunci: {points} {unit}"
   },
   "rm": {
+    "show_slate_suits": "Mussar la tscherna da trumf sin la tavla",
     "help_suit_title": "Tscherner la colur",
     "help_suit_body": "Tutgai il numer da la runda activa u la carta da trumf per tscherner ♠, ♥, ♦ u ♣. Las autras rundas na pon betg vegnir midadas. En il modus 1500 activescha in clic sin ♠ la dublegiada, in segund la deactivescha. En il modus 1000 resta palas simpel. La colur tschernida cumpara er en il modus da paus.",
     "back_short": "Enavos",
@@ -713,6 +717,7 @@ const TRANSLATIONS={
     "winner_announcements": "Annunzias: {points} {unit}"
   },
   "en": {
+    "show_slate_suits": "Show trump selection on the slate",
     "help_suit_title": "Choose the suit",
     "help_suit_body": "Tap the active round number or the trump card to choose ♠, ♥, ♦ or ♣. Other rounds cannot be changed. In 1500 mode, tapping ♠ turns double spades on; tapping it again turns it off. In 1000 mode, spades stays single. The chosen suit also appears in standby mode.",
     "back_short": "Back",
