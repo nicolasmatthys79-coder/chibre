@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#174c3c">
 <meta name="description" content="Feuille de score Chibre installable sur téléphone Android.">
-<link rel="manifest" href="manifest.webmanifest?v=5.4">
+<link rel="manifest" href="manifest.webmanifest?v=5.7">
 <link rel="apple-touch-icon" href="icon-red-192-v481.png">
 <link rel="icon" href="icon-red-192-v481.png">
 <title>Chibre Suisse</title>
@@ -478,13 +478,14 @@ h1{font-family:Georgia,serif}
 #slateManualForm>div:last-child{display:flex;gap:12px}#slateManualForm>div:last-child>button{flex:1 1 0;width:0;min-width:0}#roundDoubleToggle{white-space:nowrap;font-size:14px;padding:6px 10px}.double-active{background:#174c3c!important;color:#fff!important}.round .num{position:relative}.round-double-badge{display:block;font:700 17px/18px Arial,sans-serif;white-space:nowrap;letter-spacing:1px}.round .num>.round-double-badge{position:absolute;top:100%;left:50%;transform:translateX(-50%)}.slate-round-numbers>span:has(.round-double-badge){line-height:18px;margin-bottom:18px}.slate-round-numbers .round-double-badge{width:auto;line-height:18px}.slate-double-toggle{min-width:0;min-height:60px;font-size:13px;padding:14px 12px}.mise-open{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1.5px solid currentColor;border-radius:5px;color:inherit;text-decoration:none;font:700 20px/1 Arial,sans-serif}.slate-mise-open{position:absolute;left:calc(50% + 56px);top:50%;transform:translateY(-50%);z-index:3;background:#151a18;color:#f4f0e4}.mise-entry,.mise-goals,.mise-back{display:none}.mise-page .mise-entry{display:flex;align-items:center;gap:10px;font-weight:700}.mise-entry input{width:110px;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;font:inherit}.mise-page .mise-goals{display:none;flex-basis:100%;margin:0;text-align:center;font-size:12px}.mise-page .mise-back{display:inline-block;color:inherit;font-size:14px}.mise-page .mode-apple,.mise-page #mode1000,.mise-page #mode1500,.mise-page #roundDoubleToggle,.mise-page .mise-open,.mise-page #slateDoubleToggle{display:none!important}.game-mode-row{position:relative}.game-mode-row>.mise-open{position:absolute;right:8px;top:50%;transform:translateY(-50%)}.slate-mise-open{left:auto;right:10px}.mise-page .title-row{position:relative;justify-content:center}.mise-page .title-row h1{width:100%;text-align:center;margin-left:0;margin-right:0}.mise-page .title-row .language-picker{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .slate-numeric-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}.slate-numeric-keypad[hidden]{display:none}.slate-numeric-keypad button{min-width:0;min-height:36px;padding:5px;font:600 22px/1.1 system-ui,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--paper,#fff);color:var(--ink,#17221c)}.slate-entry-oriented.slate-entry-reversed{max-height:calc(100dvh - 16px);overflow:auto}
 </style>
-<link rel="stylesheet" href="theme.css?v=5.4"><script src="theme.js?v=5.4"></script><link rel="stylesheet" href="responsive.css?v=5.4"><link rel="stylesheet" href="web-shell.css?v=5.4-web2"><script defer src="web-shell.js?v=5.4-web2"></script></head>
+<link rel="stylesheet" href="theme.css?v=5.7"><script src="theme.js?v=5.7"></script><link rel="stylesheet" href="responsive.css?v=5.7"><link rel="stylesheet" href="web-shell.css?v=5.7-web2"><script defer src="web-shell.js?v=5.7-web2"></script></head>
 <body>
 <dialog id="trumpRequiredDialog" class="language-dialog" aria-labelledby="trumpRequiredTitle"><button type="button" class="trump-dialog-close" onclick="dismissTrumpChoice(event)" data-i18n-aria-label="cancel" aria-label="Annuler">×</button><h2 id="trumpRequiredTitle" data-i18n="trump_guide">Qui fait Atout ?</h2><div style="display:flex;gap:12px;justify-content:center"><button type="button" id="trumpChooseA" onclick="confirmInitialTrump('a')" style="background:#c8e6d5"></button><button type="button" id="trumpChooseB" onclick="confirmInitialTrump('b')" style="background:#edc6cd"></button></div></dialog>
 
 <dialog id="newGameDialog" class="language-dialog" aria-labelledby="newGameQuestion"><h2 id="newGameQuestion" data-i18n="reset_question">Nouvelle partie ?</h2><form method="dialog" style="justify-content:center"><button value="no" data-i18n="no" autofocus>Non</button><button value="yes" data-i18n="yes">Oui</button></form></dialog>
 <dialog id="slateNameDialog" class="language-dialog" aria-labelledby="slateNameTitle"><h2 id="slateNameTitle" data-i18n="edit_name">Modifier les noms</h2><form id="slateNameForm" style="display:block"><label for="slateNameValue" data-i18n="names">Mettez vos noms</label><input id="slateNameValue" type="text" autocomplete="off" style="display:block;width:100%;min-height:48px;margin:10px 0;padding:8px;font:inherit;box-sizing:border-box"><div style="display:flex;justify-content:center;gap:12px"><button type="button" onclick="document.getElementById('slateNameDialog').close()" data-i18n="cancel">Annuler</button><button type="submit" value="yes">OK</button></div></form></dialog>
-<dialog id="annPickerDialog" class="language-dialog ann-picker" aria-labelledby="annPickerTitle"><h2 id="annPickerTitle"></h2><div id="annPickerRows"></div><p id="annPickerTotal" aria-live="polite"></p><form method="dialog"><button value="cancel" data-i18n="cancel">Annuler</button><button type="button" value="yes" onclick="confirmAnnPicker()">OK</button></form></dialog>
+<dialog id="annPickerDialog" class="language-dialog ann-picker" aria-labelledby="annPickerTitle"><h2 id="annPickerTitle"></h2>
+<div id="annPickerPrevious" hidden><span data-i18n="ann_edit_previous">Modifier les annonces de la manche précédente ?</span><button type="button" onclick="editPreviousRoundAnnouncements()" data-i18n="yes">Oui</button></div><div id="annPickerRows"></div><p id="annPickerTotal" aria-live="polite"></p><form method="dialog"><button value="cancel" data-i18n="cancel">Annuler</button><button type="button" value="yes" onclick="confirmAnnPicker()">OK</button></form></dialog>
 <dialog id="slateManualDialog" class="language-dialog" aria-labelledby="slateManualTitle">
 <h2 id="slateManualTitle"></h2><form id="slateManualForm">
 <label for="slateManualValue" data-i18n="manual_value">Points</label>
@@ -526,7 +527,7 @@ h1{font-family:Georgia,serif}
     <h1>Chibre Jass <span class="language-flag" aria-label="Suisse">🇨🇭</span></h1>
 
     
-    <span class="language-picker app-menu"><button type="button" id="menuToggle" class="app-menu-toggle" aria-expanded="false" aria-controls="languageChoices" data-i18n-aria-label="menu"><span class="menu-dots" aria-hidden="true">⋮</span><span class="menu-word" data-i18n="menu">Menu</span></button><span id="languageChoices" class="language-choices" hidden><button type="button" class="language-menu-title language-submenu-toggle" aria-expanded="false" aria-controls="languageList" onclick="toggleLanguageList()"><span data-i18n="language_menu">Langue</span><span class="menu-language-flags" aria-hidden="true">🇫🇷 🇩🇪 🇮🇹 🇬🇧</span></button><div id="languageList" class="language-list"><button type="button" data-language="fr" aria-pressed="true"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-language="de" aria-pressed="false"><span aria-hidden="true">🇩🇪</span> Deutsch</button><button type="button" data-language="it" aria-pressed="false"><span aria-hidden="true">🇮🇹</span> Italiano</button><button type="button" data-language="rm" aria-pressed="false"><span aria-hidden="true">🇨🇭</span> Rumantsch</button><button type="button" data-language="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button></div><button type="button" id="optionsToggle" onclick="toggleAppOptions()" aria-expanded="false" aria-controls="appOptions" data-i18n="options_menu">Options</button><div id="appOptions" hidden><button type="button" class="trump-menu-choice" onclick="toggleTrumpGuide();positionLanguageMenu()" aria-pressed="false"><span data-i18n="trump_guide">Qui fait Atout ?</span><span id="trumpGuideStatus" aria-hidden="true">✕</span></button><button type="button" class="rounds-menu-choice" onclick="toggleMenuRounds()" aria-pressed="true"><span data-i18n="show_slate_rounds">N° des donne dans ardoise</span><span id="menuRoundsStatus" aria-hidden="true">✓</span></button><div class="double-mode-options" role="group"><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="enterDoubleChoice" onclick="selectDoubleEntryMode(true)" aria-pressed="false"><span data-i18n="enter_double">Inscrire pts doublés</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="displayDoubleChoice" onclick="selectDoubleEntryMode(false)" aria-pressed="true"><span data-i18n="display_double">Doubler pts à l’affichage</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button></div></div><button type="button" id="darkModeToggle" role="switch" aria-checked="false"><span data-i18n="dark_mode">Mode sombre</span><span class="dark-mode-switch" aria-hidden="true"><span id="darkModeStatus">OFF</span><span class="dark-mode-knob"></span></span></button><a class="menu-help" href="./comment-ca-marche.html" data-i18n="help">Comment ça marche ?</a><div class="menu-version">V5.4</div></span></span>
+    <span class="language-picker app-menu"><button type="button" id="menuToggle" class="app-menu-toggle" aria-expanded="false" aria-controls="languageChoices" data-i18n-aria-label="menu"><span class="menu-dots" aria-hidden="true">⋮</span><span class="menu-word" data-i18n="menu">Menu</span></button><span id="languageChoices" class="language-choices" hidden><button type="button" class="language-menu-title language-submenu-toggle" aria-expanded="false" aria-controls="languageList" onclick="toggleLanguageList()"><span data-i18n="language_menu">Langue</span><span class="menu-language-flags" aria-hidden="true">🇫🇷 🇩🇪 🇮🇹 🇬🇧</span></button><div id="languageList" class="language-list"><button type="button" data-language="fr" aria-pressed="true"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-language="de" aria-pressed="false"><span aria-hidden="true">🇩🇪</span> Deutsch</button><button type="button" data-language="it" aria-pressed="false"><span aria-hidden="true">🇮🇹</span> Italiano</button><button type="button" data-language="rm" aria-pressed="false"><span aria-hidden="true">🇨🇭</span> Rumantsch</button><button type="button" data-language="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button></div><button type="button" id="optionsToggle" onclick="toggleAppOptions()" aria-expanded="false" aria-controls="appOptions" data-i18n="options_menu">Options</button><div id="appOptions" hidden><button type="button" class="trump-menu-choice" onclick="toggleTrumpGuide();positionLanguageMenu()" aria-pressed="false"><span data-i18n="trump_guide">Qui fait Atout ?</span><span id="trumpGuideStatus" aria-hidden="true">✕</span></button><button type="button" class="rounds-menu-choice" onclick="toggleMenuRounds()" aria-pressed="true"><span data-i18n="show_slate_rounds">N° des donne dans ardoise</span><span id="menuRoundsStatus" aria-hidden="true">✓</span></button><div class="double-mode-options" role="group"><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="enterDoubleChoice" onclick="selectDoubleEntryMode(true)" aria-pressed="false"><span data-i18n="enter_double">Inscrire pts doublés</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="displayDoubleChoice" onclick="selectDoubleEntryMode(false)" aria-pressed="true"><span data-i18n="display_double">Doubler pts à l’affichage</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button></div></div><button type="button" id="darkModeToggle" role="switch" aria-checked="false"><span data-i18n="dark_mode">Mode sombre</span><span class="dark-mode-switch" aria-hidden="true"><span id="darkModeStatus">OFF</span><span class="dark-mode-knob"></span></span></button><a class="menu-help" href="./comment-ca-marche.html" data-i18n="help">Comment ça marche ?</a><div class="menu-version">V5.7</div></span></span>
 
   </div>
   
@@ -584,7 +585,7 @@ h1{font-family:Georgia,serif}
  </div>
 
  <!-- FIN DE LA PAGE HISTORIQUE -->
-<script src="./i18n.js?v=5.4"></script>
+<script src="./i18n.js?v=5.7"></script>
 <script>
 "use strict";
 const MAX=157, NROUNDS=15;
@@ -868,7 +869,7 @@ function matchCount(team){
 }
 function annRawTotal(team){
  const obj=team==="A"?state.annA:state.annB;
- return announcements.reduce((sum,x)=>x.key==="match" ? sum : sum+(obj[x.key]||0)*x.value,0)+(state.slateAnnouncements?.[team]||0);
+ return announcements.reduce((sum,x)=>x.key==="match" ? sum : sum+(obj[x.key]||0)*x.value,0)+(state.slateAnnouncements?.[team]||0)+announcementSelectionPoints(state.pastAnnAdjustments?.[team]||{});
 }
 function annTotal(team){
  return annRawTotal(team)+(state.legacyAnnBonus?.[team]||0)+Object.entries(state.annRoundAmounts?.[team]||{}).reduce((sum,[i,value])=>sum+value*(roundFactor(Number(i))-1),0);
@@ -1119,13 +1120,16 @@ function attachLongPressMatch(input,index,team){
 function roundAnnSelection(team,index){
  return index===currentDoubleRound()&&state.rounds[index]?.a===null?{...currentAnnCounters(team)}:{...(state.roundAnnSelections?.[index]?.[team]||{})};
 }
+function announcementSelectionPoints(selection){
+ return Object.entries(selection).reduce((sum,[key,count])=>sum+count*(key==="stock"?20:(Number(key)||0)),0);
+}
 function roundAnnPoints(team,index){return Object.entries(roundAnnSelection(team,index)).reduce((sum,[key,count])=>sum+count*(key==="stock"?20:(Number(key)||0)),0)*roundFactor(index);}
 function gameAnnSelection(team){
  const totals={};
  for(const round of Object.values(state.roundAnnSelections||{}))for(const [key,count] of Object.entries(round[team]||{}))totals[key]=(totals[key]||0)+count;
  for(const [key,count] of Object.entries(currentAnnCounters(team)))totals[key]=(totals[key]||0)+count;
  const legacy=state[team==="A"?"annA":"annB"]||{};
- for(const key of ["stock",20,50,100,150,200])totals[key]=Math.max(totals[key]||0,legacy[key]||0);
+ for(const key of ["stock",20,50,100,150,200])totals[key]=Math.max(totals[key]||0,(legacy[key]||0)+Math.min(0,state.pastAnnAdjustments?.[team]?.[key]||0));
  return totals;
 }
 function showRoundAnnouncements(team,index,summary=false){
@@ -1601,9 +1605,10 @@ function slateBreakdown(total){
 function slateDisplayBreakdown(total,team){
  let raw=state.slateFiftyPoints?.[team];
  if(raw===undefined){const last=state.slateLastEntries?.[team];raw=last?.selection?((last.selection[50]||0)+(last.selection[150]||0))*50*(last.rawValue/last.value):0;}
- const amount=(((state[team==="A"?"annA":"annB"]?.[50]||0)+(state[team==="A"?"annA":"annB"]?.[150]||0))*50+(raw||0))*factor();
+ const adjustments=state.pastAnnAdjustments?.[team]||{};
+ const amount=(((adjustments[50]||0)+(adjustments[150]||0)+(state[team==="A"?"annA":"annB"]?.[50]||0)+(state[team==="A"?"annA":"annB"]?.[150]||0))*50+(raw||0))*factor();
  const fifties=Math.min(Math.floor(total/50),Math.floor(amount/50));
- const twentyAmount=(((state[team==="A"?"annA":"annB"]?.[20]||0)+(state[team==="A"?"annA":"annB"]?.stock||0))*20+(state.slateTwentyPoints?.[team]||0)+state.rounds.filter(r=>r[team.toLowerCase()]===20).length*20)*factor();
+ const twentyAmount=(((adjustments[20]||0)+(adjustments.stock||0)+(state[team==="A"?"annA":"annB"]?.[20]||0)+(state[team==="A"?"annA":"annB"]?.stock||0))*20+(state.slateTwentyPoints?.[team]||0)+state.rounds.filter(r=>r[team.toLowerCase()]===20).length*20)*factor();
  const twenties=Math.min(Math.floor((total-fifties*50)/20),Math.floor(twentyAmount/20));
  const points=slateBreakdown(total-fifties*50-twenties*20);points.fifties+=fifties;points.twenties+=twenties;return points;
 }
@@ -1908,35 +1913,27 @@ function renderAnnPicker(){
 function openPastRoundAnnPicker(team,index){
  if(state.winnerTeam){showRoundAnnouncements(team,index,true);return;}
  if(!["A","B"].includes(team)||!Number.isInteger(index)||state.rounds[index]?.a===null||state.rounds[index]?.b===null)return;
+ document.getElementById("annPickerPrevious").hidden=true;
  annPickerRoundIndex=index;annPickerTeam=team;annPickerEditing=true;slateEditContext=null;
  annPickerDraft=roundAnnSelection(team,index);
- document.getElementById("annPickerTitle").textContent=t("edit_announcement")+" · "+teamName(team)+" · "+(index+1);
+ setAnnPickerTitle(index+1+slateCompletedRounds());
  renderAnnPicker();orientSlateEntry("annPickerDialog",team);document.getElementById("annPickerDialog").showModal();
 }
 function confirmPastRoundAnnouncements(){
- const team=annPickerTeam,index=annPickerRoundIndex,old=roundAnnSelection(team,index),aggregate=state[team==="A"?"annA":"annB"];
- if(!state.slateAnnouncements)state.slateAnnouncements={A:0,B:0};
- if(!state.slateTwentyPoints)state.slateTwentyPoints={A:0,B:0};
- if(!state.slateFiftyPoints)state.slateFiftyPoints={A:0,B:0};
- let delta=0;
- for(const key of annPickerValues){
-  const before=old[key]||0,after=annPickerDraft[key]||0,unit=key==="stock"?20:Number(key);
-  const fromAggregate=Math.min(before,aggregate[key]||0),fromSlate=before-fromAggregate;
-  aggregate[key]=(aggregate[key]||0)-fromAggregate+after;
-  state.slateAnnouncements[team]=(state.slateAnnouncements[team]||0)-fromSlate*unit;
-  if(key==="stock"||Number(key)===20)state.slateTwentyPoints[team]=Math.max(0,(state.slateTwentyPoints[team]||0)-fromSlate*20);
-  if(Number(key)===50||Number(key)===150)state.slateFiftyPoints[team]=Math.max(0,(state.slateFiftyPoints[team]||0)-fromSlate*50);
-  delta+=(after-before)*unit;
- }
- if(!state.roundAnnSelections)state.roundAnnSelections={};
- if(!state.roundAnnSelections[index])state.roundAnnSelections[index]={};
+ const team=annPickerTeam,index=annPickerRoundIndex,previous=roundAnnSelection(team,index);
+ const delta=annPickerAmount()-announcementSelectionPoints(previous);
+ state.pastAnnAdjustments??={A:{},B:{}};
+ state.pastAnnAdjustments[team]??={};
+ for(const key of annPickerValues){state.pastAnnAdjustments[team][key]=(state.pastAnnAdjustments[team][key]||0)+(annPickerDraft[key]||0)-(previous[key]||0);}
+ state.roundAnnSelections??={};state.roundAnnSelections[index]??={};
  state.roundAnnSelections[index][team]={...annPickerDraft};
  noteRoundAnnouncement(team,delta,index);
- const last=state.slateLastEntries?.[team];if(last?.kind==="announcements"&&last.annRoundIndex===index)delete state.slateLastEntries[team];
- annPickerRoundIndex=null;slateEditContext=null;recordWinner();save();render();renderSlate();document.getElementById("annPickerDialog").close();announceSlateVictory();
+ annPickerRoundIndex=null;slateEditContext=null;recordWinner();save();render();renderSlate();
+ document.getElementById("annPickerDialog").close();if(delta>0)announceSlateVictory();
 }
 function openSlateAnnPicker(team,editing=false){
  annPickerRoundIndex=null;
+ document.getElementById("annPickerPrevious").hidden=editing||!document.getElementById("slateDialog").open||lastCompletedRound()<0;
  if(state.winnerTeam){showRoundAnnouncements(team,0,true);return;}
  if(requireInitialTrump())return;
  if(!["A","B"].includes(team))return;
@@ -1946,8 +1943,14 @@ function openSlateAnnPicker(team,editing=false){
  if(state.winnerTeam&&!editing)return;
  annPickerTeam=team;annPickerEditing=editing;slateEditContext=null;
  annPickerDraft=editing&&entry?.selection?{...entry.selection}:{};
- document.getElementById("annPickerTitle").textContent=editing?t("edit_announcement"):t("ann_manual_title",{team:teamName(team)});
+ setAnnPickerTitle(editing&&Number.isInteger(entry?.annRoundIndex)?entry.annRoundIndex+1+slateCompletedRounds():nextSlateRound());
  renderAnnPicker();orientSlateEntry("annPickerDialog",team);document.getElementById("annPickerDialog").showModal();
+}
+function setAnnPickerTitle(number){
+ document.getElementById("annPickerTitle").textContent=t("ann_round_title",{number,team:teamName(annPickerTeam)});
+}
+function editPreviousRoundAnnouncements(){
+ const index=lastCompletedRound();if(index<0||state.winnerTeam)return;openPastRoundAnnPicker(annPickerTeam,index);
 }
 function confirmAnnPicker(){
  if(annPickerRoundIndex!==null){if(!state.winnerTeam&&!annPickerValues.some(value=>(annPickerDraft[value]||0)>annPickerCapacity(value)))confirmPastRoundAnnouncements();return;}
@@ -2136,4 +2139,4 @@ if ("serviceWorker" in navigator && (location.protocol==="https:" || location.ho
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkHostedVersion();});
 }
 </script>
-<script src="standby.js?v=5.4"></script><script src="settings.js?v=5.4"></script></body></html>
+<script src="standby.js?v=5.7"></script><script src="settings.js?v=5.7"></script></body></html>

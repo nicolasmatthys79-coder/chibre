@@ -208,3 +208,6 @@ html body #standbyScreen:not(.apple-landscape-standby) .standby-team,
 html body #standbySettings .standby-preview:not(.apple-landscape-standby) .standby-team{align-items:center;text-align:center}
 html body #standbyScreen:not(.apple-landscape-standby) .standby-team strong,
 html body #standbySettings .standby-preview:not(.apple-landscape-standby) .standby-team strong{display:block;align-self:center;margin-inline:auto;text-align:center;width:max-content;max-width:100%}
+
+
+html body .mise-standby .standby-team strong .standby-goal{display:block;font-size:35%!important;line-height:1.2!important;font-weight:500;margin-top:.15em;text-align:center}
