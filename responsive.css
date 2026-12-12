@@ -21,7 +21,7 @@
  dialog:not(.slate-dialog){max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow:auto}
  input:not([type=checkbox]):not([type=radio]),textarea{font-size:max(16px,1em)}
  .slate-dialog{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);border-width:clamp(6px,2vw,12px)}
- .slate-toolbar{gap:4px;margin-right:34px}.slate-toolbar #slateTitle{font-size:clamp(20px,5.7vw,27px)}
+ .slate-toolbar{gap:4px;margin-right:34px}.slate-toolbar #slateTitle{font-size:clamp(20px,5.8vw,27px)}
  .slate-toolbar .slate-new-game[data-i18n="new"]{width:auto;flex:0 1 106px}.slate-toolbar .slate-new-game[data-i18n="history"]{width:auto;flex:0 1 82px}
  .slate-toolbar .slate-new-game{font-size:clamp(13px,3.6vw,16px);min-height:36px;height:auto;padding:3px}
  /* Apple sheet */
