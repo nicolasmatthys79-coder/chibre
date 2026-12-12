@@ -1,5 +1,5 @@
 "use strict";
-const CACHE="chibre-v5.24-web2-20261212";
+const CACHE="chibre-v5.25-web2-20261212";
 const FILES=["./fit-apple.js","./web-shell.css?v=5.23-web2","./web-shell.js?v=5.23-web2","./standby.js?v=5.23","./settings.js?v=5.23","./mise.html","./responsive.css?v=5.23","./theme.css?v=5.23","./theme.js?v=5.23","./","./index.html","./comment-ca-marche.html","./calcul-pomme.html","./i18n.js?v=5.23","./manifest.webmanifest","./icon-red-192-v481.png","./icon-red-512-v481.png","./icon-192.png","./icon-512.png"];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES.map(file=>new Request(file,{cache:"reload"})))).then(()=>self.skipWaiting()));
