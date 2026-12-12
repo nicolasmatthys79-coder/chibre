@@ -2,7 +2,7 @@
 const TRANSLATIONS={
   "fr": {
     "help_latest_title": "Mise et mode veille",
-    "help_latest_body": "Dans la Mise, choisissez le jeu 1000 ou 1500. Avant de choisir l’équipe qui fait la mise, 1000 est à gauche du montant et 1500 à droite ; ensuite le choix du jeu se place en face du montant annoncé. En 1500, choisir pique active le double pour la manche et affiche ♠♠ sous son numéro. En 1000, le pique reste simple. En veille, les objectifs des deux équipes apparaissent en petit sous les points joués. Dans les réglages de veille, l’aperçu reste visible pendant le défilement des commandes et montre une enseigne d’exemple pour régler la luminosité. La pomme ajuste sa taille à son bandeau.",
+    "help_latest_body": "Dans la Mise, choisissez le jeu 1000 ou 1500. En 1500, choisir pique active le double pour la manche et affiche ♠♠ sous son numéro. En 1000, le pique reste simple. En veille, les objectifs des deux équipes apparaissent en petit sous les points joués. Dans les réglages de veille, l’aperçu reste visible pendant le défilement des commandes et montre une enseigne d’exemple pour régler la luminosité. La pomme ajuste sa taille à son bandeau.",
     "ann_round_title": "Annonces · Manche {number} · {team}",
     "ann_edit_previous": "Modifier les annonces de la manche précédente ?",
     "show_slate_suits": "Afficher choix atout dans ardoise",
@@ -185,7 +185,7 @@ const TRANSLATIONS={
   },
   "de": {
     "help_latest_title": "Mise und Ruhemodus",
-    "help_latest_body": "Bei Mise 1000 oder 1500 als Spielziel wählen. Vor der Teamwahl steht 1000 links und 1500 rechts vom angesagten Betrag; danach steht die Spielwahl gegenüber dem Betrag. Bei 1500 aktiviert Pik die Verdopplung der Runde; ♠♠ erscheint unter der Rundennummer. Bei 1000 bleibt Pik einfach. Im Ruhemodus stehen beide Ziele klein unter den Punkten. In den Einstellungen bleibt die Vorschau beim Scrollen sichtbar und zeigt ein Beispielsymbol für die Helligkeit. Das Apfelsymbol passt in seine Leiste.",
+    "help_latest_body": "Bei Mise 1000 oder 1500 als Spielziel wählen. Bei 1500 aktiviert Pik die Verdopplung der Runde; ♠♠ erscheint unter der Rundennummer. Bei 1000 bleibt Pik einfach. Im Ruhemodus stehen beide Ziele klein unter den Punkten. In den Einstellungen bleibt die Vorschau beim Scrollen sichtbar und zeigt ein Beispielsymbol für die Helligkeit. Das Apfelsymbol passt in seine Leiste.",
     "ann_round_title": "Weis · Runde {number} · {team}",
     "ann_edit_previous": "Weis der vorherigen Runde bearbeiten?",
     "show_slate_suits": "Trumpfwahl auf der Tafel anzeigen",
@@ -368,7 +368,7 @@ const TRANSLATIONS={
   },
   "it": {
     "help_latest_title": "Mise e standby",
-    "help_latest_body": "Nella Mise scegli il gioco 1000 o 1500. Prima della squadra, 1000 è a sinistra dell’importo e 1500 a destra; dopo la scelta, i pulsanti passano sul lato opposto all’importo. A 1500 picche raddoppia la mano e mostra ♠♠ sotto il numero; a 1000 resta semplice. In standby gli obiettivi sono piccoli sotto i punti delle due squadre. L’anteprima rimane visibile durante lo scorrimento delle impostazioni e mostra un simbolo di esempio per la luminosità. La mela si adatta alla barra.",
+    "help_latest_body": "Nella Mise scegli il gioco 1000 o 1500. A 1500 picche raddoppia la mano e mostra ♠♠ sotto il numero; a 1000 resta semplice. In standby gli obiettivi sono piccoli sotto i punti delle due squadre. L’anteprima rimane visibile durante lo scorrimento delle impostazioni e mostra un simbolo di esempio per la luminosità. La mela si adatta alla barra.",
     "ann_round_title": "Annunci · Mano {number} · {team}",
     "ann_edit_previous": "Modificare gli annunci della mano precedente?",
     "show_slate_suits": "Mostrare la scelta dell’atout sulla lavagna",
@@ -551,7 +551,7 @@ const TRANSLATIONS={
   },
   "rm": {
     "help_latest_title": "Mise e pausa",
-    "help_latest_body": "En Mise tschernai il gieu 1000 u 1500. Avant la tscherna da l’equipa è 1000 a sanestra e 1500 a dretga da l’import; suenter è la tscherna dal gieu visavi l’import. En 1500 activa piz il dubel per la runda e mussa ♠♠ sut il numer. En 1000 resta piz simpel. En pausa èn las finamiras pitschnas sut ils puncts dad omaduas equipas. La prevista resta visibla durant ils reglaments e mussa in simbol d’exempel per la luminositad. Il mail s’adatta a la strivla.",
+    "help_latest_body": "En Mise tschernai il gieu 1000 u 1500. En 1500 activa piz il dubel per la runda e mussa ♠♠ sut il numer. En 1000 resta piz simpel. En pausa èn las finamiras pitschnas sut ils puncts dad omaduas equipas. La prevista resta visibla durant ils reglaments e mussa in simbol d’exempel per la luminositad. Il mail s’adatta a la strivla.",
     "ann_round_title": "Annunzias · Runda {number} · {team}",
     "ann_edit_previous": "Modifitgar las annunzias da la runda precedenta?",
     "show_slate_suits": "Mussar la tscherna da trumf sin la tavla",
@@ -734,7 +734,7 @@ const TRANSLATIONS={
   },
   "en": {
     "help_latest_title": "Mise and standby",
-    "help_latest_body": "In Mise, choose a 1000 or 1500 game. Before selecting the bidding team, 1000 is left of the bid and 1500 right; afterwards the game selector sits opposite the bid. At 1500, choosing spades doubles the round and shows ♠♠ below its number. At 1000 spades stays single. Standby shows both targets in smaller text below the scores. The preview stays visible while scrolling settings and includes a sample suit to adjust brightness. The apple fits its header.",
+    "help_latest_body": "In Mise, choose a 1000 or 1500 game. At 1500, choosing spades doubles the round and shows ♠♠ below its number. At 1000 spades stays single. Standby shows both targets in smaller text below the scores. The preview stays visible while scrolling settings and includes a sample suit to adjust brightness. The apple fits its header.",
     "ann_round_title": "Melds · Round {number} · {team}",
     "ann_edit_previous": "Edit the previous round’s melds?",
     "show_slate_suits": "Show trump selection on the slate",
