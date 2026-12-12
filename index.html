@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#174c3c">
 <meta name="description" content="Feuille de score Chibre installable sur téléphone Android.">
-<link rel="manifest" href="manifest.webmanifest?v=5.9">
+<link rel="manifest" href="manifest.webmanifest?v=5.23">
 <link rel="apple-touch-icon" href="icon-red-192-v481.png">
 <link rel="icon" href="icon-red-192-v481.png">
 <title>Chibre Suisse</title>
@@ -478,7 +478,7 @@ h1{font-family:Georgia,serif}
 #slateManualForm>div:last-child{display:flex;gap:12px}#slateManualForm>div:last-child>button{flex:1 1 0;width:0;min-width:0}#roundDoubleToggle{white-space:nowrap;font-size:14px;padding:6px 10px}.double-active{background:#174c3c!important;color:#fff!important}.round .num{position:relative}.round-double-badge{display:block;font:700 17px/18px Arial,sans-serif;white-space:nowrap;letter-spacing:1px}.round .num>.round-double-badge{position:absolute;top:100%;left:50%;transform:translateX(-50%)}.slate-round-numbers>span:has(.round-double-badge){line-height:18px;margin-bottom:18px}.slate-round-numbers .round-double-badge{width:auto;line-height:18px}.slate-double-toggle{min-width:0;min-height:60px;font-size:13px;padding:14px 12px}.mise-open{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;flex:0 0 34px;border:1.5px solid currentColor;border-radius:5px;color:inherit;text-decoration:none;font:700 20px/1 Arial,sans-serif}.slate-mise-open{position:absolute;left:calc(50% + 56px);top:50%;transform:translateY(-50%);z-index:3;background:#151a18;color:#f4f0e4}.mise-entry,.mise-goals,.mise-back{display:none}.mise-page .mise-entry{display:flex;align-items:center;gap:10px;font-weight:700}.mise-entry input{width:110px;min-height:36px;padding:4px 8px;border:1px solid var(--line);border-radius:7px;font:inherit}.mise-page .mise-goals{display:none;flex-basis:100%;margin:0;text-align:center;font-size:12px}.mise-page .mise-back{display:inline-block;color:inherit;font-size:14px}.mise-page .mode-apple,.mise-page #mode1000,.mise-page #mode1500,.mise-page #roundDoubleToggle,.mise-page .mise-open,.mise-page #slateDoubleToggle{display:none!important}.game-mode-row{position:relative}.game-mode-row>.mise-open{position:absolute;right:8px;top:50%;transform:translateY(-50%)}.slate-mise-open{left:auto;right:10px}.mise-page .title-row{position:relative;justify-content:center}.mise-page .title-row h1{width:100%;text-align:center;margin-left:0;margin-right:0}.mise-page .title-row .language-picker{position:absolute;right:0;top:50%;transform:translateY(-50%)}
 .slate-numeric-keypad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}.slate-numeric-keypad[hidden]{display:none}.slate-numeric-keypad button{min-width:0;min-height:36px;padding:5px;font:600 22px/1.1 system-ui,sans-serif;border:1px solid var(--line);border-radius:6px;background:var(--paper,#fff);color:var(--ink,#17221c)}.slate-entry-oriented.slate-entry-reversed{max-height:calc(100dvh - 16px);overflow:auto}
 </style>
-<link rel="stylesheet" href="theme.css?v=5.9"><script src="theme.js?v=5.9"></script><link rel="stylesheet" href="responsive.css?v=5.9"><link rel="stylesheet" href="web-shell.css?v=5.9-web2"><script defer src="web-shell.js?v=5.9-web2"></script></head>
+<link rel="stylesheet" href="theme.css?v=5.23"><script src="theme.js?v=5.23"></script><link rel="stylesheet" href="responsive.css?v=5.23"><script defer src="fit-apple.js"></script><link rel="stylesheet" href="web-shell.css?v=5.23-web2"><script defer src="web-shell.js?v=5.23-web2"></script></head>
 <body>
 <dialog id="trumpRequiredDialog" class="language-dialog" aria-labelledby="trumpRequiredTitle"><button type="button" class="trump-dialog-close" onclick="dismissTrumpChoice(event)" data-i18n-aria-label="cancel" aria-label="Annuler">×</button><h2 id="trumpRequiredTitle" data-i18n="trump_guide">Qui fait Atout ?</h2><div style="display:flex;gap:12px;justify-content:center"><button type="button" id="trumpChooseA" onclick="confirmInitialTrump('a')" style="background:#c8e6d5"></button><button type="button" id="trumpChooseB" onclick="confirmInitialTrump('b')" style="background:#edc6cd"></button></div></dialog>
 
@@ -527,7 +527,7 @@ h1{font-family:Georgia,serif}
     <h1>Chibre Jass <span class="language-flag" aria-label="Suisse">🇨🇭</span></h1>
 
     
-    <span class="language-picker app-menu"><button type="button" id="menuToggle" class="app-menu-toggle" aria-expanded="false" aria-controls="languageChoices" data-i18n-aria-label="menu"><span class="menu-dots" aria-hidden="true">⋮</span><span class="menu-word" data-i18n="menu">Menu</span></button><span id="languageChoices" class="language-choices" hidden><button type="button" class="language-menu-title language-submenu-toggle" aria-expanded="false" aria-controls="languageList" onclick="toggleLanguageList()"><span data-i18n="language_menu">Langue</span><span class="menu-language-flags" aria-hidden="true">🇫🇷 🇩🇪 🇮🇹 🇬🇧</span></button><div id="languageList" class="language-list"><button type="button" data-language="fr" aria-pressed="true"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-language="de" aria-pressed="false"><span aria-hidden="true">🇩🇪</span> Deutsch</button><button type="button" data-language="it" aria-pressed="false"><span aria-hidden="true">🇮🇹</span> Italiano</button><button type="button" data-language="rm" aria-pressed="false"><span aria-hidden="true">🇨🇭</span> Rumantsch</button><button type="button" data-language="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button></div><button type="button" id="optionsToggle" onclick="toggleAppOptions()" aria-expanded="false" aria-controls="appOptions" data-i18n="options_menu">Options</button><div id="appOptions" hidden><button type="button" class="trump-menu-choice" onclick="toggleTrumpGuide();positionLanguageMenu()" aria-pressed="false"><span data-i18n="trump_guide">Qui fait Atout ?</span><span id="trumpGuideStatus" aria-hidden="true">✕</span></button><button type="button" class="rounds-menu-choice" onclick="toggleMenuRounds()" aria-pressed="true"><span data-i18n="show_slate_rounds">N° des donne dans ardoise</span><span id="menuRoundsStatus" aria-hidden="true">✓</span></button><div class="double-mode-options" role="group"><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="enterDoubleChoice" onclick="selectDoubleEntryMode(true)" aria-pressed="false"><span data-i18n="enter_double">Inscrire pts doublés</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="displayDoubleChoice" onclick="selectDoubleEntryMode(false)" aria-pressed="true"><span data-i18n="display_double">Doubler pts à l’affichage</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button></div></div><button type="button" id="darkModeToggle" role="switch" aria-checked="false"><span data-i18n="dark_mode">Mode sombre</span><span class="dark-mode-switch" aria-hidden="true"><span id="darkModeStatus">OFF</span><span class="dark-mode-knob"></span></span></button><a class="menu-help" href="./comment-ca-marche.html" data-i18n="help">Comment ça marche ?</a><div class="menu-version">V5.9</div></span></span>
+    <span class="language-picker app-menu"><button type="button" id="menuToggle" class="app-menu-toggle" aria-expanded="false" aria-controls="languageChoices" data-i18n-aria-label="menu"><span class="menu-dots" aria-hidden="true">⋮</span><span class="menu-word" data-i18n="menu">Menu</span></button><span id="languageChoices" class="language-choices" hidden><button type="button" class="language-menu-title language-submenu-toggle" aria-expanded="false" aria-controls="languageList" onclick="toggleLanguageList()"><span data-i18n="language_menu">Langue</span><span class="menu-language-flags" aria-hidden="true">🇫🇷 🇩🇪 🇮🇹 🇬🇧</span></button><div id="languageList" class="language-list"><button type="button" data-language="fr" aria-pressed="true"><span aria-hidden="true">🇫🇷</span> Français</button><button type="button" data-language="de" aria-pressed="false"><span aria-hidden="true">🇩🇪</span> Deutsch</button><button type="button" data-language="it" aria-pressed="false"><span aria-hidden="true">🇮🇹</span> Italiano</button><button type="button" data-language="rm" aria-pressed="false"><span aria-hidden="true">🇨🇭</span> Rumantsch</button><button type="button" data-language="en" aria-pressed="false"><span aria-hidden="true">🇬🇧</span> English</button></div><button type="button" id="optionsToggle" onclick="toggleAppOptions()" aria-expanded="false" aria-controls="appOptions" data-i18n="options_menu">Options</button><div id="appOptions" hidden><button type="button" class="trump-menu-choice" onclick="toggleTrumpGuide();positionLanguageMenu()" aria-pressed="false"><span data-i18n="trump_guide">Qui fait Atout ?</span><span id="trumpGuideStatus" aria-hidden="true">✕</span></button><button type="button" class="rounds-menu-choice" onclick="toggleMenuRounds()" aria-pressed="true"><span data-i18n="show_slate_rounds">N° des donne dans ardoise</span><span id="menuRoundsStatus" aria-hidden="true">✓</span></button><div class="double-mode-options" role="group"><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="enterDoubleChoice" onclick="selectDoubleEntryMode(true)" aria-pressed="false"><span data-i18n="enter_double">Inscrire pts doublés</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button><button type="button" class="double-entry-mode-choice slate-ann-total-choice" id="displayDoubleChoice" onclick="selectDoubleEntryMode(false)" aria-pressed="true"><span data-i18n="display_double">Doubler pts à l’affichage</span><span class="double-entry-symbol" aria-hidden="true">♠♠</span></button></div></div><button type="button" id="darkModeToggle" role="switch" aria-checked="false"><span data-i18n="dark_mode">Mode sombre</span><span class="dark-mode-switch" aria-hidden="true"><span id="darkModeStatus">OFF</span><span class="dark-mode-knob"></span></span></button><a class="menu-help" href="./comment-ca-marche.html" data-i18n="help">Comment ça marche ?</a><div class="menu-version">V5.23</div></span></span>
 
   </div>
   
@@ -544,7 +544,7 @@ h1{font-family:Georgia,serif}
    <a class="mode-apple" href="./calcul-pomme.html" data-i18n-aria-label="apple_sheet" aria-label="Ouvrir la feuille de calcul">🍎</a>
    <button id="mode1000" onclick="requestGameMode(1000)">1000</button>
    <button id="mode1500" onclick="requestGameMode(1500)" >1500</button>
-   <button id="roundDoubleToggle" type="button" onclick="toggleSlateDouble()" aria-pressed="false">♠ ♠ OFF</button>
+   <button id="roundDoubleToggle" type="button" onclick="toggleSlateDouble()" aria-pressed="false">♠ ♠</button>
    <a href="./mise.html" class="mise-open" data-i18n="mise_symbol" data-i18n-aria-label="mise_title" aria-label="Mise">M</a>
    <label class="mise-entry" for="miseValue"><span data-i18n="mise_points_label">Points</span> <input id="miseValue" type="number" min="1" max="100000" step="1" inputmode="numeric" value="1000" onchange="setMise(this.value)"></label>
    <p id="miseGoals" class="mise-goals" hidden></p>
@@ -585,7 +585,7 @@ h1{font-family:Georgia,serif}
  </div>
 
  <!-- FIN DE LA PAGE HISTORIQUE -->
-<script src="./i18n.js?v=5.9"></script>
+<script src="./i18n.js?v=5.23"></script>
 <script>
 "use strict";
 const MAX=157, NROUNDS=15;
@@ -721,7 +721,7 @@ function noteRoundAnnouncement(team,amount,index=currentDoubleRound()){
 }
 function updateDoubleButtons(){
  const active=roundFactor(currentDoubleRound())===2;
- for(const id of ["roundDoubleToggle","slateDoubleToggle"]){const b=document.getElementById(id);if(!b)continue;b.textContent="♠ ♠ "+(active?"ON":"OFF");b.setAttribute("aria-pressed",String(active));b.disabled=!!state.winnerTeam||(!IS_MISE&&state.mode!==1500);b.classList.toggle("double-active",active);b.classList.toggle("double-unavailable",!IS_MISE&&state.mode!==1500);}
+ for(const id of ["roundDoubleToggle","slateDoubleToggle"]){const b=document.getElementById(id);if(!b)continue;b.textContent=id==="slateDoubleToggle"?"♠ ♠":"♠ ♠"+(active?" ON":"");b.setAttribute("aria-pressed",String(active));b.disabled=!!state.winnerTeam||(!IS_MISE&&state.mode!==1500);b.classList.toggle("double-active",active);b.classList.toggle("double-unavailable",!IS_MISE&&state.mode!==1500);}
 }
 function setMode(mode){
  const nextMode=mode===1500?1500:1000;
@@ -1622,6 +1622,9 @@ function slateStockVisible(team){
 }
 function slateSvg(total,team){
  const points=team?slateDisplayBreakdown(total,team):slateBreakdown(total);
+ const top=22,bottom=353,height=bottom-top;
+ const right=team&&showSlateRoundNumbers?595:535,diagonalWidth=right-65;
+ const zPath=`M65 ${top} H${right} L65 ${bottom} H${right}`;
  const line=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
  function tallies(count,y){
   let marks="";const step=Math.min(18,430/Math.max(1,count+Math.floor(count/5)));
@@ -1638,18 +1641,18 @@ function slateSvg(total,team){
   const slots=groupCount*5+1;
   const groupCenter=group*5+2.5;
   const position=(groupCenter+(slot-1.5)*0.55)/slots;
-  const x=535-470*position,y=35+310*position;
-  const length=Math.hypot(470,310),dx=18*310/length,dy=18*470/length;
+  const x=right-diagonalWidth*position,y=top+height*position;
+  const length=Math.hypot(diagonalWidth,height),dx=18*height/length,dy=18*diagonalWidth/length;
   if(slot===4){
    const start=(groupCenter-1.5*0.55)/slots,end=(groupCenter+1.5*0.55)/slots;
-   fiftyMarks+=line(535-470*start-dx,35+310*start-dy,535-470*end+dx,35+310*end+dy);
+   fiftyMarks+=line(right-diagonalWidth*start-dx,top+height*start-dy,right-diagonalWidth*end+dx,top+height*end+dy);
   }else fiftyMarks+=line(x-dx,y-dy,x+dx,y+dy);
  }
  const accessible=t("slate_readout",{total,hundreds:points.hundreds,fifties:points.fifties,twenties:points.twenties,remainder:points.remainder});
  return `<svg viewBox="0 0 600 400" preserveAspectRatio="none" role="group" aria-label="${escapeHistoryText(accessible)}" xmlns="http://www.w3.org/2000/svg">
- ${team?`<g class="slate-hit" role="button" aria-disabled="${state.winnerTeam?"true":"false"}" tabindex="${state.winnerTeam?-1:0}" aria-label="${escapeHistoryText(t("manual_title",{team:teamName(team)}))}" onclick="openSlateManual('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSlateManual('${team}');}"><rect x="60" y="30" width="480" height="340" fill="transparent" pointer-events="all"/></g>`:""}
- <g pointer-events="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M65 35 H535 L65 345 H535" opacity=".65"/>${tallies(points.hundreds,35)}${fiftyMarks}${tallies(points.twenties,345)}</g>
- <g pointer-events="none" fill="currentColor" font-family="Georgia,serif" font-size="20"><text x="12" y="42">100</text><text x="310" y="160">50</text><text x="20" y="352">20</text><text x="475" y="225" font-size="40">${points.remainder}</text></g><path d="M65 35 H535 L65 345 H535" fill="none" stroke="transparent" stroke-width="18" vector-effect="non-scaling-stroke" pointer-events="stroke"/>${team?`${slateSuitChoicesSvg()}<g class="slate-ann-button" role="button" aria-disabled="false" tabindex="0" aria-label="${escapeHistoryText(t("ann_manual_title",{team:teamName(team)}))}" onclick="openSlateAnnPicker('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSlateAnnPicker('${team}');}"><rect x="8" y="170" width="60" height="60" rx="4" fill="#151a18" stroke="currentColor" stroke-width="2"/><text x="38" y="200" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-family="system-ui,sans-serif" font-size="36">${escapeHistoryText(t("ann_symbol"))}</text></g>${state.winnerTeam||currentSlateAnnPoints(team)>0?`<text class="slate-final-ann-total" x="${window.matchMedia('(max-width:600px)').matches?38:8}" y="256" text-anchor="${window.matchMedia('(max-width:600px)').matches?'middle':'start'}" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" pointer-events="none">${state.winnerTeam?annTotal(team):currentSlateAnnPoints(team)}<tspan class="slate-ann-unit"> ${escapeHistoryText(t("pts"))}</tspan></text>`:""}}`:""}${team&&slateStockVisible(team)?`<text class="slate-ann-stock-cards" x="38" y="280" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="18" pointer-events="none" aria-label="Stöck">♚♛</text>`:""}${team?`<g class="slate-match-button" role="button" aria-disabled="${state.winnerTeam?"true":"false"}" tabindex="${state.winnerTeam?-1:0}" aria-label="${escapeHistoryText(t("slate_add",{value:257,team:teamName(team)}))}" onclick="slateMatch('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();slateMatch('${team}');}"><rect x="420" y="292" width="115" height="45" fill="transparent"/><text x="535" y="329" text-anchor="end" fill="#ffffff" font-family="Georgia, Palatino, serif" font-size="29" font-weight="400">${escapeHistoryText(t("match"))}</text></g>`:""}${team?`<g class="slate-edit-button" role="button" tabindex="0" aria-label="${escapeHistoryText(t("slate_edit",{team:teamName(team)}))}" onclick="openSlateEdit('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSlateEdit('${team}');}"><rect x="267.5" y="355" width="65" height="45" fill="transparent"/><text x="300" y="378" text-anchor="middle" dominant-baseline="central" transform="rotate(90 300 378)" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42">↶</text></g>`:""}</svg>`;
+ ${team?`<g class="slate-hit" role="button" aria-disabled="${state.winnerTeam?"true":"false"}" tabindex="${state.winnerTeam?-1:0}" aria-label="${escapeHistoryText(t("manual_title",{team:teamName(team)}))}" onclick="openSlateManual('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSlateManual('${team}');}"><rect x="60" y="${top-5}" width="${right-55}" height="${375-top}" fill="transparent" pointer-events="all"/></g>`:""}
+ <g pointer-events="none" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="${zPath}" opacity=".65"/>${tallies(points.hundreds,top)}${fiftyMarks}${tallies(points.twenties,bottom)}</g>
+ <g pointer-events="none" fill="currentColor" font-family="Georgia,serif" font-size="20"><text x="12" y="${top+7}">100</text><text x="310" y="160">50</text><text x="20" y="${bottom+7}">20</text><text x="475" y="225" font-size="40">${points.remainder}</text></g><path d="${zPath}" fill="none" stroke="transparent" stroke-width="18" vector-effect="non-scaling-stroke" pointer-events="stroke"/>${team?`${slateSuitChoicesSvg()}<g class="slate-ann-button" role="button" aria-disabled="false" tabindex="0" aria-label="${escapeHistoryText(t("ann_manual_title",{team:teamName(team)}))}" onclick="openSlateAnnPicker('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSlateAnnPicker('${team}');}"><rect x="8" y="170" width="60" height="60" rx="4" fill="#151a18" stroke="currentColor" stroke-width="2"/><text x="38" y="200" text-anchor="middle" dominant-baseline="central" fill="currentColor" font-family="system-ui,sans-serif" font-size="36">${escapeHistoryText(t("ann_symbol"))}</text></g>${state.winnerTeam||currentSlateAnnPoints(team)>0?`<text class="slate-final-ann-total" x="${window.matchMedia('(max-width:600px)').matches?38:8}" y="256" text-anchor="${window.matchMedia('(max-width:600px)').matches?'middle':'start'}" fill="#ffffff" font-family="system-ui,sans-serif" font-size="20" pointer-events="none">${state.winnerTeam?annTotal(team):currentSlateAnnPoints(team)}<tspan class="slate-ann-unit"> ${escapeHistoryText(t("pts"))}</tspan></text>`:""}}`:""}${team&&slateStockVisible(team)?`<text class="slate-ann-stock-cards" x="38" y="280" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="18" pointer-events="none" aria-label="Stöck">♚♛</text>`:""}${team?`<g class="slate-match-button" role="button" aria-disabled="${state.winnerTeam?"true":"false"}" tabindex="${state.winnerTeam?-1:0}" aria-label="${escapeHistoryText(t("slate_add",{value:257,team:teamName(team)}))}" onclick="slateMatch('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();slateMatch('${team}');}"><rect x="420" y="292" width="115" height="45" fill="transparent"/><text x="535" y="329" text-anchor="end" fill="#ffffff" font-family="Georgia, Palatino, serif" font-size="29" font-weight="400">${escapeHistoryText(t("match"))}</text></g>`:""}${team?`<g class="slate-edit-button" role="button" tabindex="0" aria-label="${escapeHistoryText(t("slate_edit",{team:teamName(team)}))}" onclick="openSlateEdit('${team}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSlateEdit('${team}');}"><rect x="267.5" y="355" width="65" height="45" fill="transparent"/><text x="300" y="378" text-anchor="middle" dominant-baseline="central" transform="rotate(90 300 378)" fill="#ffffff" font-family="system-ui,sans-serif" font-size="42">↶</text></g>`:""}</svg>`;
 }
 let slateEditContext=null;
 function slateCompletedRounds(){
@@ -2058,6 +2061,32 @@ function slateSuitChoicesSvg(){
   return `<text x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" dy="0.08em" font-family="Georgia,serif" font-size="${selected?50:24}" fill="${color}" pointer-events="none">${symbol}</text>`;
  }).join('')}</g>`;
 }
+function layoutSlate(){
+ const dialog=document.getElementById("slateDialog");
+ if(!dialog.open)return;
+ for(const rail of dialog.querySelectorAll(".slate-round-numbers")){
+  if(rail.hidden)continue;
+  const count=rail.children.length;
+  const height=rail.parentElement.clientHeight;
+  if(!count||height<1)continue;
+  const rows=Math.max(1,Math.min(count,Math.floor((height-4)/24)));
+  const columns=Math.ceil(count/rows);
+  rail.parentElement.style.setProperty("--manche-rows",rows);
+  rail.parentElement.style.setProperty("--manche-columns",columns);
+ }
+ const newGame=dialog.querySelector('.slate-toolbar [data-i18n="new"]');
+ const history=dialog.querySelector('.slate-toolbar [data-i18n="history"]');
+ const arrow=dialog.querySelector("#slatePointsB .slate-edit-button");
+ const matrix=arrow?.ownerSVGElement.getScreenCTM();
+ if(!matrix)return;
+ const centerX=(newGame.getBoundingClientRect().right+history.getBoundingClientRect().left)/2;
+ const anchor=new DOMPoint(300,378).matrixTransform(matrix);
+ const point=new DOMPoint(centerX,anchor.y).matrixTransform(matrix.inverse());
+ arrow.setAttribute("transform",`translate(${point.x-300} 0)`);
+}
+window.addEventListener("resize",()=>requestAnimationFrame(layoutSlate));
+const slateResizeObserver=new ResizeObserver(()=>requestAnimationFrame(layoutSlate));
+for(const element of document.querySelectorAll("#slateDialog .slate-score-area,#slateDialog .slate-toolbar .slate-new-game"))slateResizeObserver.observe(element);
 function renderSlate(){
  document.getElementById("slateDialog").dataset.gameMode=String(state.mode===1500?1500:1000);
  const miseDraft=document.getElementById("slateMiseDraft");
@@ -2070,11 +2099,14 @@ function renderSlate(){
  numberToggle.textContent=t("round_numbers")+" "+(numberChoice?"ON":"OFF");
  numberToggle.setAttribute("aria-pressed",String(numberChoice));
  const completed=nextSlateRound()-1;
+ const visibleRounds=completed+(state.winnerTeam?0:1);
  ["A","B"].forEach(team=>{
   const rail=document.getElementById("slateRoundNumbers"+team);rail.innerHTML="";rail.hidden=!showSlateRoundNumbers;
-  for(let i=1;i<=completed;i++){
-   const number=document.createElement("span");number.textContent=i;if(roundFactor(i-1)===2){const badge=document.createElement("small");badge.className="round-double-badge";badge.textContent="♠♠";number.appendChild(badge);}
-   number.className=i===completed?"current":"";bindRoundSuitNumber(number,i-1);
+  for(let i=1;i<=visibleRounds;i++){
+   const number=document.createElement("span");
+   if(roundFactor(i-1)===2){const badge=document.createElement("small");badge.className="round-double-badge";badge.textContent="♠♠";number.appendChild(badge);}
+   const value=document.createElement("span");value.className="slate-round-value";value.textContent=i;number.appendChild(value);
+   number.className=i===visibleRounds?"current":"";bindRoundSuitNumber(number,i-1);
    rail.appendChild(number);
   }
  });
@@ -2097,6 +2129,7 @@ function renderSlate(){
   document.getElementById("slatePoints"+team).innerHTML=slateSvg(total,team);
   renderTeamTotal("slateTotal"+team,total,team);
  });
+ requestAnimationFrame(layoutSlate);
 }
 let historyFromSlate=false;
 function openSlateHistory(){
@@ -2120,7 +2153,7 @@ load();applyLanguage();render();
 
 <script>
 if ("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost" || location.hostname==="127.0.0.1")) {
- const APP_VERSION="5.0";
+ const APP_VERSION="5.23";
  let checkingVersion=false;
  async function checkHostedVersion(){
   if(checkingVersion)return;checkingVersion=true;
@@ -2142,4 +2175,4 @@ if ("serviceWorker" in navigator && (location.protocol==="https:" || location.ho
  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")checkHostedVersion();});
 }
 </script>
-<script src="standby.js?v=5.9"></script><script src="settings.js?v=5.9"></script></body></html>
+<script src="standby.js"></script><script src="settings.js"></script></body></html>

@@ -14,14 +14,14 @@
  .rounds>h2{font-size:clamp(20px,5.5vw,25px)}
  .rounds #rounds{grid-template-rows:repeat(var(--visible-rounds,9),minmax(36px,1fr))}
  .rhead,.round{grid-template-columns:clamp(26px,7vw,32px) minmax(0,1fr) clamp(25px,7vw,32px) minmax(0,1fr) clamp(26px,7vw,32px);gap:clamp(3px,1.3vw,6px)}
- .rounds .score{width:100%;min-width:0;min-height:32px;height:100%;max-height:64px;padding:2px;font-size:clamp(20px,5.9vw,26px);line-height:1.15}
+ .rounds .score{width:100%;min-width:0;min-height:32px;height:100%;max-height:64px;padding:2px;font-size:clamp(20px,5.8vw,26px);line-height:1.15}
  .round .round-ann-button{width:100%;min-width:0;min-height:32px;max-height:48px;font-size:clamp(18px,5vw,23px)}
  .round .num{width:clamp(24px,6.5vw,29px);height:clamp(24px,6.5vw,29px);font-size:clamp(13px,3.7vw,16px)}
  .app-menu .language-choices{width:min(320px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 90px);overflow-y:auto}
  dialog:not(.slate-dialog){max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow:auto}
  input:not([type=checkbox]):not([type=radio]),textarea{font-size:max(16px,1em)}
  .slate-dialog{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);border-width:clamp(6px,2vw,12px)}
- .slate-toolbar{gap:4px;margin-right:34px}.slate-toolbar #slateTitle{font-size:clamp(20px,5.9vw,27px)}
+ .slate-toolbar{gap:4px;margin-right:34px}.slate-toolbar #slateTitle{font-size:clamp(20px,5.7vw,27px)}
  .slate-toolbar .slate-new-game[data-i18n="new"]{width:auto;flex:0 1 106px}.slate-toolbar .slate-new-game[data-i18n="history"]{width:auto;flex:0 1 82px}
  .slate-toolbar .slate-new-game{font-size:clamp(13px,3.6vw,16px);min-height:36px;height:auto;padding:3px}
  /* Apple sheet */
@@ -71,18 +71,20 @@
  .app header .title-row h1,.app header h1{font-size:clamp(26px,7.4vw,31px)!important;line-height:1.05}
  .app .title-row .swiss-flag{font-size:1em}
  .app .score-summary>.game-mode-row{padding-top:4px!important;padding-bottom:4px!important;min-height:0}
- .app .game-mode-row #mode1000,.app .game-mode-row #mode1500{height:34px!important;min-height:34px!important;padding:3px 10px!important;font-size:17px!important;line-height:1.1;border-radius:9px}
+ .app .game-mode-row #mode1000,.app .game-mode-row #mode1500,.app .game-mode-row #roundDoubleToggle{height:34px!important;min-height:34px!important;padding:3px 10px!important;font-size:17px!important;line-height:1.1;border-radius:9px}
  .app .game-mode-row .mode-apple{font-size:28px}
  .app .rounds>h2[data-i18n="round_points"]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
  .app .rounds{padding-top:7px}.app .rounds .rhead{padding-bottom:4px}
 }
 
-/* V4.219: compact phone headers; native Android keeps the system-bar inset. */
+@media(max-width:600px){.app{padding-top:max(2px,env(safe-area-inset-top))!important}.app>header{margin-top:0;padding-top:0}.app .title-row{margin-top:0;padding-top:0}.app h1 .language-flag{font-size:1em;line-height:1;vertical-align:middle}}
+
+/* V4.223: compact phone headers; native Android keeps the system-bar inset. */
 @media(max-width:600px){
  .app{padding-top:env(safe-area-inset-top,0px)!important}
  .app>header,.app .title-row{margin-top:0!important;padding-top:0!important}
  .app header h1{margin-top:0!important;margin-bottom:0!important}
- .app .game-mode-row #mode1000,.app .game-mode-row #mode1500{font-size:15px!important;height:30px!important;min-height:30px!important;padding:2px 9px!important}
+ .app .game-mode-row #mode1000,.app .game-mode-row #mode1500,.app .game-mode-row #roundDoubleToggle{font-size:15px!important;height:30px!important;min-height:30px!important;padding:2px 9px!important}
  .app .game-mode-row .mode-apple{font-size:22px!important}
  body.apple-sheet main{padding-top:env(safe-area-inset-top,0px)!important}
  .apple-sheet #back{display:inline-block;margin-top:0!important;padding-top:0!important;line-height:1.15}
@@ -248,8 +250,7 @@ html[data-theme="dark"] .mise-page #miseValue:disabled{background:#343a36;color:
 
 #roundDoubleToggle.double-unavailable{background:#e3e3e3!important;color:#888!important;border-color:#c9c9c9!important;opacity:1;cursor:not-allowed;box-shadow:none}
 
-body #slateDialog[data-game-mode="1000"] .slate-score-area .slate-z-area{width:calc(100% - 24px);margin-inline:auto}
-body #slateDialog[data-game-mode="1500"] .slate-score-area .slate-z-area{width:calc(100% - 36px)}
+#slateDialog .slate-score-area:has(>.slate-round-numbers[hidden])>.slate-z-area{width:calc(100% - 24px);margin-inline:auto}
 
 .language-choices .slate-ann-total-choice{display:flex;justify-content:space-between;align-items:center;gap:8px}.slate-ann-total-choice span:first-child{min-width:0}.slate-ann-total-choice span:last-child{flex-shrink:0;font-weight:700;white-space:nowrap}
 
@@ -269,8 +270,8 @@ body #slateDialog[data-game-mode="1500"] .slate-score-area .slate-z-area{width:c
 /* Total d’annonces compact et repère Stöck. */
 .round .round-ann-button{position:relative}
 .round .round-ann-button.has-ann-total{font-size:18px!important;font-weight:600}
-.round .round-ann-button.has-stock{padding-top:10px}
-.round-ann-stock{position:absolute;top:1px;right:2px;font-family:Arial,sans-serif;font-size:10px;line-height:12px;letter-spacing:-1px;white-space:nowrap;pointer-events:none}
+.round .round-ann-button.has-stock{min-height:36px}
+.round-ann-stock{position:absolute;top:1px;right:2px;font-family:Arial,sans-serif;font-size:10px;line-height:10px;letter-spacing:-1px;white-space:nowrap;pointer-events:none}
 
 /* Annonces des plis terminés : atténuées, mais consultables. */
 .round .round-ann-button.past-ann,.round-locked .round-ann-button.past-ann{opacity:.48!important;cursor:pointer}
@@ -322,12 +323,12 @@ body .slate-dialog .slate-toolbar{padding-top:2px}
 .win-toast .winner-announcements{display:block;margin-top:12px;font-family:Arial,sans-serif;font-size:.45em;font-weight:600;line-height:1.3}
 
 /* La Mise utilise la géométrie de l’ardoise Chibre sans double pique. */
-.mise-page #slateDialog .slate-score-area .slate-z-area{width:calc(100% - 24px);margin-inline:auto}
+
 
 /* Totaux d’équipe plus lisibles, chacun dans sa colonne réservée. */
 .slate-dialog .slate-team-line{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:12px}
 .slate-dialog .slate-team-line .slate-name-edit{max-width:100%;min-width:0;justify-self:start;overflow-wrap:anywhere}
-.slate-dialog #slateTotalA,.slate-dialog #slateTotalB{font-size:clamp(24px,5.9vw,34px);line-height:1.15;font-weight:700;white-space:nowrap;justify-self:end}
+.slate-dialog #slateTotalA,.slate-dialog #slateTotalB{font-size:clamp(24px,5.8vw,34px);line-height:1.15;font-weight:700;white-space:nowrap;justify-self:end}
 @media(max-width:360px){.slate-dialog #slateTotalA,.slate-dialog #slateTotalB{font-size:22px}}
 
 /* Actions de la Pomme en haut, dans le style de la page principale. */
@@ -483,7 +484,6 @@ html[data-theme="dark"] .apple-sheet .apple-header-actions button{background:#29
  .app .round .round-ann-button{display:grid!important;place-items:center;width:32px!important;min-width:0;min-height:32px;max-height:48px;height:100%;align-self:center;padding:2px 0;font-size:20px!important;line-height:1.1;border-radius:6px}
  .app .round .round-ann-button.has-ann-total{font-size:13px!important;border:1.5px solid currentColor}
  .app .round .round-ann-button.current-trick-ann{border:1.5px solid currentColor}
- .app .round .round-ann-button.has-stock{padding-top:10px}
  .app .rounds .score{font-size:clamp(18px,2.4vw,25px)}
  .app .rounds .rhead{font-size:10px;overflow-wrap:anywhere}
  .app .rounds .num{width:24px;height:26px;font-size:13px}
@@ -513,6 +513,7 @@ html.slate-open #menuToggle,html.slate-open #menuToggle .menu-dots,.slate-dialog
 
 /* Le menu appartient à l’ardoise ouverte, au premier plan du dialogue. */
 body .slate-dialog .slate-toolbar,body.mise-page .slate-dialog .slate-toolbar{margin-right:0;gap:6px;overflow:visible}
+#slateDialog .slate-toolbar .slate-new-game[data-i18n="new"]{margin-inline:6px auto}
 .slate-dialog .slate-toolbar .app-menu{position:relative;display:block;flex:0 0 32px;width:32px;z-index:20}
 .slate-dialog .slate-toolbar #menuToggle{display:grid;place-items:center;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border:0;background:transparent;color:#fff!important;cursor:pointer}
 .slate-dialog #menuToggle .menu-word{display:none!important}
@@ -576,6 +577,7 @@ html[data-theme="dark"] .language-choices .double-entry-mode-choice[aria-pressed
 /* Centrage indépendant de la taille des caractères des annonces. */
 .round .round-ann-button{position:relative;padding:0!important;text-align:center}
 .round-ann-value{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;line-height:1;white-space:nowrap;pointer-events:none}
+.round-ann-button.has-stock .round-ann-value{inset-block-start:13px}
 
 /* Les actions Pomme occupent les mêmes colonnes que la page Chibre. */
 .apple-sheet .apple-header-actions{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) minmax(0,1.1fr);gap:8px;align-items:stretch}
@@ -775,15 +777,105 @@ html body #standbySettings .standby-preview .standby-suit-right{right:4%}
 html body #standbySettings .standby-preview .standby-suit[data-team="B"]{transform:translateY(-50%) rotate(180deg)}
 
 /* Icône du choix d’atout : quatre enseignes dans un carré. */
-#settingsPage .settings-icon.settings-suit-grid{display:grid!important;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);width:28px!important;min-width:28px!important;height:28px!important;gap:0;border:1px solid currentColor;border-radius:3px;box-sizing:border-box;padding:2px;font:13px/1 Georgia,serif!important}
+#settingsPage .settings-icon.settings-suit-grid{
+ display:grid!important;grid-template:repeat(2,1fr)/repeat(2,1fr);gap:3px 4px;
+ flex:0 0 40px;width:40px!important;min-width:40px!important;height:40px!important;
+ border:1px solid currentColor;border-radius:4px;box-sizing:border-box;padding:3px;font:13px/1 Georgia,serif!important;
+}
 #settingsPage .settings-suit-grid>span{display:flex;align-items:center;justify-content:center;min-width:0;min-height:0}
 #settingsPage .settings-suit-grid>.red-suit{color:#bd302b}
 html[data-theme="dark"] #settingsPage .settings-suit-grid>.red-suit{color:#ff7777}
 
+/* Disposition de l’ardoise de Chibre et de Mise. */
+#slateDialog .slate-halves:has(>.slate-mode-controls:not([hidden])){
+ grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);
+}
+#slateDialog .slate-halves>.slate-mode-controls:not([hidden]){
+ position:static;grid-row:2;justify-self:stretch;transform:none;
+ width:100%;max-width:none;box-sizing:border-box;min-height:38px;
+ padding:3px 8px;gap:8px;border-block:1px solid #f4f0e433;
+}
+#slateDialog .slate-mode-controls>.slate-double-toggle{
+ box-sizing:border-box;min-height:30px;height:30px;padding:3px 12px;line-height:1.2;
+}
+#slateDialog .slate-mode-controls>#slateDoubleToggle{min-width:64px}
+/* Composer la moitié retournée sans interrompre le cadre de l’ardoise dans WebView. */
+#slateDialog .slate-half.opposite{transform:rotate(180deg) translateZ(0)}
+#slateDialog .slate-halves:has(>.slate-mode-controls:not([hidden]))>.slate-half.opposite{grid-row:1;border-top:0}
+#slateDialog .slate-halves:has(>.slate-mode-controls:not([hidden]))>.slate-half:not(.opposite){grid-row:3}
+#slateDialog .slate-team-line{padding-block:3px 0;box-sizing:border-box}
+#slateDialog .slate-name-edit{white-space:normal;overflow-wrap:anywhere;line-height:1.15}
+#slateDialog .slate-name-edit:not(.trump-name-green,.trump-name-pink){min-height:36px}
+#slateDialog .slate-name-edit:is(.trump-name-green,.trump-name-pink){outline-width:3px}
+
+/* Garder toutes les manches dans la hauteur visible de l’ardoise. */
+#slateDialog .slate-content{overflow:hidden}
+#slateDialog .slate-score-area{
+ min-height:0;overflow:hidden;
+ --slate-rounds-width:min(45%,calc(44px + (var(--manche-columns,1) - 1)*32px));
+}
+#slateDialog .slate-score-area .slate-round-numbers:not([hidden]){
+ inset:0 0 0 auto;height:100%;max-height:100%;padding:2px 0;overflow:hidden;
+ display:grid;grid-auto-flow:column;
+ grid-template-columns:repeat(var(--manche-columns,1),minmax(0,1fr));
+ grid-template-rows:repeat(var(--manche-rows,1),minmax(0,24px));align-content:start;
+ gap:0 3px;width:var(--slate-rounds-width);
+}
+#slateDialog .slate-score-area:has(.slate-round-numbers:not([hidden])) .slate-z-area{
+ width:calc(100% - var(--slate-rounds-width) - 3px);
+}
+#slateDialog .slate-round-numbers>span{
+ display:flex;justify-content:flex-end;align-items:center;gap:2px;
+ width:auto;min-width:0;min-height:0;padding-inline-end:2px;
+ line-height:1.1!important;margin:0!important;font-size:12px;
+}
+#slateDialog .slate-round-numbers .slate-round-value{
+ flex:none;width:auto;line-height:inherit;
+}
+#slateDialog .slate-round-numbers .round-double-badge{
+ flex:none;
+ position:static;transform:none;width:auto;line-height:1!important;font-size:9px;letter-spacing:0;
+}
 
 
+@media(min-width:801px){.app .game-mode-row :is(#mode1000,#mode1500,#roundDoubleToggle){height:40px;min-height:40px;box-sizing:border-box;padding:6px 12px;font-size:17px;line-height:1.1}}
+
+/* Stöck has its own row above the announcement value, inside the A button. */
+.app .round .round-ann-button.has-stock{
+ display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:max-content max-content;
+ align-content:center;justify-items:center;row-gap:2px;padding:1px 2px;
+}
+.app .round .round-ann-button.has-stock>.round-ann-stock{
+ position:static;grid-row:1;grid-column:1;display:block;
+ font-size:8px;line-height:9px;letter-spacing:0;white-space:nowrap;
+}
+.app .round .round-ann-button.has-stock>.round-ann-value{
+ position:static;inset:auto;grid-row:2;grid-column:1;display:block;line-height:1;min-width:0;
+}
+
+/* Rapprocher les totaux du bas du rectangle principal. */
+html body .app .head #totalA,html body .app .head #totalB{line-height:1;transform:none;margin-bottom:0;padding-bottom:0}
+html body .app .head .team{padding-bottom:0}
+
+/* Annonces compactes et correction de la manche précédente. */
 #annPickerRows .ann-picker-row{min-height:44px;padding:2px 0;margin:0;align-items:center;border-bottom:1px solid var(--line,#d8d4c8)}
 #annPickerRows .stock-row .stock-toggle{align-self:center}
 #annPickerPrevious:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:2px;border-bottom:1px solid var(--line)}
 #annPickerTotal{margin-block:8px}
 #annPickerDialog.slate-entry-oriented{padding-block:46px;scroll-padding-block:46px}
+
+/* Champ de mise moins haut, tout en gardant les chiffres lisibles. */
+html body.mise-page .mise-entry #miseValue{height:34px!important;min-height:34px!important;padding-block:1px!important;line-height:1.1}
+
+/* Choix global du jeu, en face du montant de la mise. */
+html body.mise-page .game-mode-row .mise-game-choice{display:flex;align-items:center;justify-content:center;gap:4px;grid-column:1 / -1;min-width:0}
+html body.mise-page .game-mode-row .mise-game-choice #mode1000,html body.mise-page .game-mode-row .mise-game-choice #mode1500{display:inline-flex!important;align-items:center;justify-content:center;height:34px!important;min-height:34px!important;min-width:0;padding:3px 7px!important;font-size:14px!important;line-height:1.1}
+html body.mise-page[data-mise-team="a"] .game-mode-row .mise-game-choice,html body.mise-page[data-mise-team="b"] .game-mode-row .mise-game-choice{position:absolute;top:50%;transform:translateY(-50%)}
+html body.mise-page[data-mise-team="a"] .game-mode-row .mise-game-choice{right:8px;left:auto}
+html body.mise-page[data-mise-team="b"] .game-mode-row .mise-game-choice{left:8px;right:auto}
+
+/* Avant le choix de l’équipe : 1000, montant de mise, 1500 sur la même ligne. */
+html body.mise-page[data-mise-team=""] .game-mode-row .mise-game-choice{display:contents}
+html body.mise-page[data-mise-team=""] .game-mode-row .mise-entry{grid-column:1 / -1!important;grid-row:1;justify-self:center;transform:none!important}
+html body.mise-page[data-mise-team=""] .game-mode-row #mode1000{grid-column:1;grid-row:1;justify-self:start;z-index:1}
+html body.mise-page[data-mise-team=""] .game-mode-row #mode1500{grid-column:2;grid-row:1;justify-self:end;z-index:1}

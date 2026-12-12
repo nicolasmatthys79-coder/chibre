@@ -1,8 +1,10 @@
 "use strict";
 const TRANSLATIONS={
   "fr": {
-    "ann_edit_previous": "Modifier les annonces de la manche précédente ?",
+    "help_latest_title": "Mise et mode veille",
+    "help_latest_body": "Dans la Mise, choisissez le jeu 1000 ou 1500. Avant de choisir l’équipe qui fait la mise, 1000 est à gauche du montant et 1500 à droite ; ensuite le choix du jeu se place en face du montant annoncé. En 1500, choisir pique active le double pour la manche et affiche ♠♠ sous son numéro. En 1000, le pique reste simple. En veille, les objectifs des deux équipes apparaissent en petit sous les points joués. Dans les réglages de veille, l’aperçu reste visible pendant le défilement des commandes et montre une enseigne d’exemple pour régler la luminosité. La pomme ajuste sa taille à son bandeau.",
     "ann_round_title": "Annonces · Manche {number} · {team}",
+    "ann_edit_previous": "Modifier les annonces de la manche précédente ?",
     "show_slate_suits": "Afficher choix atout dans ardoise",
     "help_suit_title": "Choisir l’enseigne",
     "help_suit_body": "Touchez le numéro de la manche active ou la carte d’atout pour choisir ♠, ♥, ♦ ou ♣. Les autres manches ne sont pas modifiables. En mode 1500, un appui sur ♠ active le pique double ; un second le désactive. En mode 1000, le pique reste simple. L’enseigne choisie apparaît aussi en mode veille.",
@@ -42,7 +44,7 @@ const TRANSLATIONS={
     "ann_title": "Annonces {name}",
     "round_points": "Points des plis",
     "round": "Donne",
-    "round_label": "Donne {number} {team}",
+    "round_label": "Manche {number} {team}",
     "match": "Match",
     "help": "Comment ça marche ?",
     "help_title": "Comment ça marche ?",
@@ -142,7 +144,7 @@ const TRANSLATIONS={
     "help_slate_read_body": "Les traits du haut valent 100, ceux de la diagonale 50 et ceux du bas 20 ; le reste est écrit en chiffres. Les traits sont regroupés par cinq : quatre barres et une diagonale qui les traverse. Les annonces de 50 restent dans les 50 et les saisies de 20 restent dans les 20, même si leur somme atteint 100. Une annonce de 150 donne un trait de 100 et un trait de 50. La flèche blanche ↶ sous les 20 rouvre la dernière saisie de l’équipe avec le nombre prérempli ; pour les points, le numéro de donne est indiqué. Modifier remplace la saisie, recalcule les points adverses si nécessaire et ne crée pas une nouvelle donne. Les anciennes saisies dont le détail n’avait pas été conservé peuvent ne pas être rééditables. Si la correction de la dernière donne atteint ou dépasse l’objectif de 1000 points, ou 1500 en pique double, le panneau du vainqueur apparaît à nouveau, même s’il avait été fermé. Cela s’applique à la feuille classique et à l’ardoise.",
     "help_slate_double_title": "Pique double et fin de partie",
     "help_slate_double_body": "Le bouton central « ♠ ♠ ON/OFF » est commun aux deux équipes. OFF utilise l’objectif de 1000 points ; ON utilise 1500 et double les points et les annonces. Saisissez toujours les points simples : 100 contre 57 devient 200 contre 114, un match de 257 vaut 514 et une annonce de 50 vaut 100. Le changement de mode recalcule aussi les totaux déjà saisis. La première équipe qui atteint ou dépasse l’objectif gagne ; le message apparaît au-dessus de l’ardoise. Nouvelle partie demande confirmation, enregistre la partie dans l’historique et remet les points à zéro. Historique ouvre les parties enregistrées, avec la mention Partie sur ardoise. Retour au jeu ramène à l’ardoise.",
-    "round_numbers": "Numéro de donne",
+    "round_numbers": "Numéro de la manche",
     "close_victory": "Fermer le panneau de victoire",
     "help_round_options_title": "Afficher les numéros de donne",
     "help_round_options_body": "Dans l’ardoise, touchez le titre « Ardoise » pour ouvrir le menu « Numéro de donne ON/OFF ». Choisissez ON pour afficher les numéros ou OFF pour les masquer. OK applique et mémorise le choix puis ferme le menu ; Annuler ferme sans changement. Après chaque donne validée, son numéro apparaît dans une colonne à droite de chaque équipe, sous le nom et le total, répartie sur la hauteur de la demi-ardoise. Le dernier numéro est souligné. Les annonces et les corrections ne créent pas de nouvelle donne.",
@@ -159,7 +161,7 @@ const TRANSLATIONS={
     "help_home_body": "Android : menu Chrome → Installer ou Ajouter à l’écran d’accueil. iPhone : Partager dans Safari → Sur l’écran d’accueil.",
     "help_trump_example": "Le rectangle ♠ permet de choisir la première équipe qui fait atout. L’atout alterne ensuite automatiquement à chaque pli. Le premier choix reste modifiable avant tout point ou annonce.",
     "options_menu": "Options",
-    "show_slate_rounds": "N° des donne dans ardoise",
+    "show_slate_rounds": "Numéro de la manche",
     "rotate_entry": "Tourner la fenêtre",
     "trick_column": "Pli",
     "apple_sheet": "Ouvrir la feuille de calcul",
@@ -182,8 +184,10 @@ const TRANSLATIONS={
     "winner_announcements": "Annonces : {points} {unit}"
   },
   "de": {
-    "ann_edit_previous": "Weis der vorherigen Runde bearbeiten?",
+    "help_latest_title": "Mise und Ruhemodus",
+    "help_latest_body": "Bei Mise 1000 oder 1500 als Spielziel wählen. Vor der Teamwahl steht 1000 links und 1500 rechts vom angesagten Betrag; danach steht die Spielwahl gegenüber dem Betrag. Bei 1500 aktiviert Pik die Verdopplung der Runde; ♠♠ erscheint unter der Rundennummer. Bei 1000 bleibt Pik einfach. Im Ruhemodus stehen beide Ziele klein unter den Punkten. In den Einstellungen bleibt die Vorschau beim Scrollen sichtbar und zeigt ein Beispielsymbol für die Helligkeit. Das Apfelsymbol passt in seine Leiste.",
     "ann_round_title": "Weis · Runde {number} · {team}",
+    "ann_edit_previous": "Weis der vorherigen Runde bearbeiten?",
     "show_slate_suits": "Trumpfwahl auf der Tafel anzeigen",
     "help_suit_title": "Farbe wählen",
     "help_suit_body": "Tippen Sie auf die Nummer der aktiven Runde oder die Trumpfkarte, um ♠, ♥, ♦ oder ♣ zu wählen. Andere Runden sind gesperrt. Im 1500-Punkte-Modus aktiviert ein Tippen auf ♠ die Verdoppelung, ein zweites deaktiviert sie. Im 1000-Punkte-Modus bleibt Pik einfach. Die gewählte Farbe erscheint auch im Ruhemodus.",
@@ -363,8 +367,10 @@ const TRANSLATIONS={
     "winner_announcements": "Weis: {points} {unit}"
   },
   "it": {
-    "ann_edit_previous": "Modificare gli annunci della mano precedente?",
+    "help_latest_title": "Mise e standby",
+    "help_latest_body": "Nella Mise scegli il gioco 1000 o 1500. Prima della squadra, 1000 è a sinistra dell’importo e 1500 a destra; dopo la scelta, i pulsanti passano sul lato opposto all’importo. A 1500 picche raddoppia la mano e mostra ♠♠ sotto il numero; a 1000 resta semplice. In standby gli obiettivi sono piccoli sotto i punti delle due squadre. L’anteprima rimane visibile durante lo scorrimento delle impostazioni e mostra un simbolo di esempio per la luminosità. La mela si adatta alla barra.",
     "ann_round_title": "Annunci · Mano {number} · {team}",
+    "ann_edit_previous": "Modificare gli annunci della mano precedente?",
     "show_slate_suits": "Mostrare la scelta dell’atout sulla lavagna",
     "help_suit_title": "Scegliere il seme",
     "help_suit_body": "Tocca il numero del turno attivo o la carta dell’atout per scegliere ♠, ♥, ♦ o ♣. Gli altri turni non sono modificabili. In modalità 1500, un tocco su ♠ attiva il raddoppio e un secondo lo disattiva. In modalità 1000, picche resta semplice. Il seme scelto appare anche in modalità riposo.",
@@ -544,8 +550,10 @@ const TRANSLATIONS={
     "winner_announcements": "Annunci: {points} {unit}"
   },
   "rm": {
-    "ann_edit_previous": "Modifitgar las annunzias da la runda precedenta?",
+    "help_latest_title": "Mise e pausa",
+    "help_latest_body": "En Mise tschernai il gieu 1000 u 1500. Avant la tscherna da l’equipa è 1000 a sanestra e 1500 a dretga da l’import; suenter è la tscherna dal gieu visavi l’import. En 1500 activa piz il dubel per la runda e mussa ♠♠ sut il numer. En 1000 resta piz simpel. En pausa èn las finamiras pitschnas sut ils puncts dad omaduas equipas. La prevista resta visibla durant ils reglaments e mussa in simbol d’exempel per la luminositad. Il mail s’adatta a la strivla.",
     "ann_round_title": "Annunzias · Runda {number} · {team}",
+    "ann_edit_previous": "Modifitgar las annunzias da la runda precedenta?",
     "show_slate_suits": "Mussar la tscherna da trumf sin la tavla",
     "help_suit_title": "Tscherner la colur",
     "help_suit_body": "Tutgai il numer da la runda activa u la carta da trumf per tscherner ♠, ♥, ♦ u ♣. Las autras rundas na pon betg vegnir midadas. En il modus 1500 activescha in clic sin ♠ la dublegiada, in segund la deactivescha. En il modus 1000 resta palas simpel. La colur tschernida cumpara er en il modus da paus.",
@@ -725,8 +733,10 @@ const TRANSLATIONS={
     "winner_announcements": "Annunzias: {points} {unit}"
   },
   "en": {
-    "ann_edit_previous": "Edit the previous round’s melds?",
+    "help_latest_title": "Mise and standby",
+    "help_latest_body": "In Mise, choose a 1000 or 1500 game. Before selecting the bidding team, 1000 is left of the bid and 1500 right; afterwards the game selector sits opposite the bid. At 1500, choosing spades doubles the round and shows ♠♠ below its number. At 1000 spades stays single. Standby shows both targets in smaller text below the scores. The preview stays visible while scrolling settings and includes a sample suit to adjust brightness. The apple fits its header.",
     "ann_round_title": "Melds · Round {number} · {team}",
+    "ann_edit_previous": "Edit the previous round’s melds?",
     "show_slate_suits": "Show trump selection on the slate",
     "help_suit_title": "Choose the suit",
     "help_suit_body": "Tap the active round number or the trump card to choose ♠, ♥, ♦ or ♣. Other rounds cannot be changed. In 1500 mode, tapping ♠ turns double spades on; tapping it again turns it off. In 1000 mode, spades stays single. The chosen suit also appears in standby mode.",
@@ -989,4 +999,3 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 window.addEventListener("resize",positionLanguageMenu);
 window.addEventListener("scroll",positionLanguageMenu,true);
-
