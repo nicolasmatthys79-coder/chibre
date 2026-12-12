@@ -14,14 +14,14 @@
  .rounds>h2{font-size:clamp(20px,5.5vw,25px)}
  .rounds #rounds{grid-template-rows:repeat(var(--visible-rounds,9),minmax(36px,1fr))}
  .rhead,.round{grid-template-columns:clamp(26px,7vw,32px) minmax(0,1fr) clamp(25px,7vw,32px) minmax(0,1fr) clamp(26px,7vw,32px);gap:clamp(3px,1.3vw,6px)}
- .rounds .score{width:100%;min-width:0;min-height:32px;height:100%;max-height:64px;padding:2px;font-size:clamp(20px,5.8vw,26px);line-height:1.15}
+ .rounds .score{width:100%;min-width:0;min-height:32px;height:100%;max-height:64px;padding:2px;font-size:clamp(20px,5.9vw,26px);line-height:1.15}
  .round .round-ann-button{width:100%;min-width:0;min-height:32px;max-height:48px;font-size:clamp(18px,5vw,23px)}
  .round .num{width:clamp(24px,6.5vw,29px);height:clamp(24px,6.5vw,29px);font-size:clamp(13px,3.7vw,16px)}
  .app-menu .language-choices{width:min(320px,calc(100vw - 16px));max-width:calc(100vw - 16px);max-height:calc(100dvh - 90px);overflow-y:auto}
  dialog:not(.slate-dialog){max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow:auto}
  input:not([type=checkbox]):not([type=radio]),textarea{font-size:max(16px,1em)}
  .slate-dialog{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);border-width:clamp(6px,2vw,12px)}
- .slate-toolbar{gap:4px;margin-right:34px}.slate-toolbar #slateTitle{font-size:clamp(20px,5.8vw,27px)}
+ .slate-toolbar{gap:4px;margin-right:34px}.slate-toolbar #slateTitle{font-size:clamp(20px,5.9vw,27px)}
  .slate-toolbar .slate-new-game[data-i18n="new"]{width:auto;flex:0 1 106px}.slate-toolbar .slate-new-game[data-i18n="history"]{width:auto;flex:0 1 82px}
  .slate-toolbar .slate-new-game{font-size:clamp(13px,3.6vw,16px);min-height:36px;height:auto;padding:3px}
  /* Apple sheet */
@@ -327,7 +327,7 @@ body .slate-dialog .slate-toolbar{padding-top:2px}
 /* Totaux d’équipe plus lisibles, chacun dans sa colonne réservée. */
 .slate-dialog .slate-team-line{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:center;column-gap:12px}
 .slate-dialog .slate-team-line .slate-name-edit{max-width:100%;min-width:0;justify-self:start;overflow-wrap:anywhere}
-.slate-dialog #slateTotalA,.slate-dialog #slateTotalB{font-size:clamp(24px,5.8vw,34px);line-height:1.15;font-weight:700;white-space:nowrap;justify-self:end}
+.slate-dialog #slateTotalA,.slate-dialog #slateTotalB{font-size:clamp(24px,5.9vw,34px);line-height:1.15;font-weight:700;white-space:nowrap;justify-self:end}
 @media(max-width:360px){.slate-dialog #slateTotalA,.slate-dialog #slateTotalB{font-size:22px}}
 
 /* Actions de la Pomme en haut, dans le style de la page principale. */
